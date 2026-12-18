@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
+    xmlns:controls="using:PrismStore.Controls"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
     <Page.Resources>
@@ -53,6 +54,13 @@
             <RowDefinition Height="48" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
+
+        <controls:ErrorStateView x:Name="PageErrorView"
+                         Canvas.ZIndex="100"
+                         Visibility="Collapsed"
+                         HorizontalAlignment="Stretch"
+                         VerticalAlignment="Stretch"
+                         RetryClicked="PageErrorView_RetryClicked" />
 
         <!-- Top Bar (Extended Into TitleBar) -->
         <Grid x:Name="TopHeaderGrid"
@@ -368,15 +376,11 @@
                             <TextBlock Text="App Uploader" Style="{StaticResource HeaderTextBlockStyle}" FontSize="28" />
                             <TextBlock Text="Submit your applications and packages to the catalog." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,0,0,24" />
 
-                            <Border x:Name="UploaderAuthRequiredPanel" Background="{ThemeResource SystemControlBackgroundListLowBrush}" BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" Padding="20" Margin="0,0,0,24" Visibility="Collapsed">
-                                <StackPanel Orientation="Horizontal">
-                                    <SymbolIcon Symbol="Permissions" VerticalAlignment="Top" Margin="0,2,16,0" />
-                                    <StackPanel>
-                                        <TextBlock Text="Sign in required" Style="{StaticResource SubtitleTextBlockStyle}" />
-                                        <TextBlock Text="Please sign in from the Settings account section to access the submission portal." Style="{StaticResource CaptionTextBlockStyle}" />
-                                    </StackPanel>
-                                </StackPanel>
-                            </Border>
+                            <StackPanel x:Name="UploaderAuthRequiredPanel" Margin="0,24,0,24" Visibility="Collapsed">
+                                <SymbolIcon Symbol="Permissions" HorizontalAlignment="Left" Margin="0,0,0,12" />
+                                <TextBlock Text="Sign in required" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                <TextBlock Text="Please sign in from the Settings account section to access the submission portal." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+                            </StackPanel>
 
                             <StackPanel x:Name="UploaderSubmissionFormPanel">
                                 <TextBlock Text="Package Information" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,12" />
@@ -529,12 +533,34 @@
                                 <ComboBox x:Name="AcrylicModeComboBox"
                                           Header="Transparency effects"
                                           Width="240"
-                                          Margin="0,0,0,24"
+                                          Margin="0,0,0,16"
                                           SelectionChanged="AcrylicModeComboBox_SelectionChanged">
                                     <ComboBoxItem Content="Full acrylic" Tag="Full" />
                                     <ComboBoxItem Content="Semi acrylic" Tag="Semi" />
                                     <ComboBoxItem Content="Off" Tag="Off" />
                                 </ComboBox>
+                                <ToggleSwitch x:Name="HolidayThemesToggle"
+                                  Header="Holiday themes"
+                                  OnContent="On"
+                                  OffContent="Off"
+                                  Toggled="HolidayThemesToggle_Toggled"
+                                  Margin="0,0,0,12" />
+
+                                <!-- Auto Update Store Toggle -->
+                                <ToggleSwitch x:Name="AutoUpdateToggle"
+                                              Header="Automatically check for store updates"
+                                              Margin="0,0,0,12"
+                                              Toggled="AutoUpdateToggle_Toggled" />
+
+                                <!-- Toast Notifications Toggle -->
+                                <ToggleSwitch x:Name="ToastToggle"
+                                              Header="Toast notifications"
+                                              Margin="0,0,0,24"
+                                              Toggled="ToastToggle_Toggled" />
+                                <Button x:Name="OpenWelcomeSetupButton"
+                                        Content="Open Welcome Setup"
+                                        Margin="0,0,0,24"
+                                        Click="OpenWelcomeSetupButton_Click" />
 
                                 <Rectangle Height="1" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Margin="0,0,0,24" />
                             </StackPanel>
@@ -611,7 +637,7 @@
                                 <Image Source="ms-appx:///Assets/PrismStore.png" Width="56" Height="56" HorizontalAlignment="Left" VerticalAlignment="Top" />
                                 <StackPanel Grid.Column="1" Margin="8,0,0,0">
                                     <TextBlock Text="PrismStore" Style="{StaticResource SubtitleTextBlockStyle}" />
-                                    <TextBlock Text="Version 1.2.26325.0" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+                                    <TextBlock Text="Version 1.3.26352.0" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
                                     <TextBlock Text="© Geek Devs Comm: REIMP (GDCR). By using this program, you agree to GDCR's rules, terms, guidelines, and regulations." Style="{StaticResource CaptionTextBlockStyle}" Margin="0,8,0,14" />
                                     <StackPanel Orientation="Horizontal">
                                         <HyperlinkButton Content="Discord Server" Padding="0,4,16,4" Click="Discord_Click" />
@@ -636,5 +662,11 @@
                 </Grid>
             </SplitView.Content>
         </SplitView>
+        <controls:HolidayFooterArt x:Name="HolidayArt"
+                           Grid.Row="1"
+                           VerticalAlignment="Bottom"
+                           HorizontalAlignment="Stretch"
+                           Canvas.ZIndex="-1"
+                           IsHitTestVisible="False" />
     </Grid>
 </Page>

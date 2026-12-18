@@ -1,0 +1,405 @@
+﻿<UserControl
+    x:Class="PrismStore.Controls.HolidayFooterArt"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsHitTestVisible="False">
+
+    <Grid x:Name="RootHolidayGrid"
+          VerticalAlignment="Bottom"
+          HorizontalAlignment="Stretch"
+          Height="240"
+          Opacity="0.28"
+          Visibility="Collapsed"
+          IsHitTestVisible="False">
+
+        <!-- 1. CHRISTMAS / WINTER (Dec 1–31) -->
+        <Viewbox x:Name="ChristmasArt" Stretch="UniformToFill" Visibility="Collapsed">
+            <Canvas Width="1200" Height="240">
+                <!-- UPPER SKY: Moon, Soft Clouds, Stars & Snowflakes -->
+                <Ellipse Canvas.Left="960" Canvas.Top="14" Width="64" Height="64"
+                         Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.10" />
+                <Path Data="M 982,26 A 20,20 0 1,0 1006,60 A 15,15 0 1,1 982,26 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.38" />
+
+                <Path Data="M 90,46 Q 112,24 140,36 Q 162,18 190,36 Q 214,30 226,48 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.16" />
+                <Path Data="M 730,38 Q 752,18 780,30 Q 804,12 830,30 Q 852,24 864,42 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.15" />
+
+                <!-- 4-Point Stars & Snowflakes -->
+                <Path Data="M 60,22 L 62.5,30 L 70.5,32.5 L 62.5,35 L 60,43 L 57.5,35 L 49.5,32.5 L 57.5,30 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.45" />
+                <Path Data="M 270,18 L 272.5,26 L 280.5,28.5 L 272.5,31 L 270,39 L 267.5,31 L 259.5,28.5 L 267.5,26 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.52" />
+                <Path Data="M 480,28 L 482.5,36 L 490.5,38.5 L 482.5,41 L 480,49 L 477.5,41 L 469.5,38.5 L 477.5,36 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.48" />
+                <Path Data="M 660,16 L 662,22.5 L 668.5,24.5 L 662,26.5 L 660,33 L 658,26.5 L 651.5,24.5 L 658,22.5 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.40" />
+                <Path Data="M 910,20 L 912.5,28 L 920.5,30.5 L 912.5,33 L 910,41 L 907.5,33 L 899.5,30.5 L 907.5,28 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.50" />
+                <Path Data="M 1110,22 L 1112,28.5 L 1118.5,30.5 L 1112,32.5 L 1110,39 L 1108,32.5 L 1101.5,30.5 L 1108,28.5 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.45" />
+
+                <!-- 6-Point Detailed Snowflakes -->
+                <Path Data="M 380,22 L 380,46 M 369,28 L 391,40 M 391,28 L 369,40"
+                      Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0.45" />
+                <Path Data="M 1050,36 L 1050,60 M 1039,42 L 1061,54 M 1061,42 L 1039,54"
+                      Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0.42" />
+                <Path Data="M 590,62 L 590,82 M 581,67 L 599,77 M 599,67 L 581,77"
+                      Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0.38" />
+
+                <!-- Falling Snow Dots -->
+                <Ellipse Canvas.Left="24"   Canvas.Top="48"  Width="5"   Height="5"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.38" />
+                <Ellipse Canvas.Left="88"   Canvas.Top="72"  Width="6"   Height="6"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.50" />
+                <Ellipse Canvas.Left="148"  Canvas.Top="64"  Width="4"   Height="4"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.40" />
+                <Ellipse Canvas.Left="204"  Canvas.Top="34"  Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.38" />
+                <Ellipse Canvas.Left="342"  Canvas.Top="78"  Width="6"   Height="6"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.42" />
+                <Ellipse Canvas.Left="430"  Canvas.Top="16"  Width="4"   Height="4"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.38" />
+                <Ellipse Canvas.Left="546"  Canvas.Top="42"  Width="5"   Height="5"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.40" />
+                <Ellipse Canvas.Left="612"  Canvas.Top="98"  Width="5.5" Height="5.5" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.35" />
+                <Ellipse Canvas.Left="718"  Canvas.Top="62"  Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.42" />
+                <Ellipse Canvas.Left="894"  Canvas.Top="76"  Width="6"   Height="6"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.38" />
+                <Ellipse Canvas.Left="1018" Canvas.Top="78"  Width="5"   Height="5"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.48" />
+                <Ellipse Canvas.Left="1164" Canvas.Top="48"  Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.38" />
+
+                <!-- Distant Back Snow Hill -->
+                <Path Data="M 0,168 Q 220,96 480,152 T 940,130 Q 1080,110 1200,156 L 1200,240 L 0,240 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.20" />
+                <Path Data="M 0,168 Q 220,96 480,152 T 940,130 Q 1080,110 1200,156"
+                      Stroke="{ThemeResource SystemControlBackgroundAltHighBrush}" StrokeThickness="2.5" Opacity="0.45" />
+
+                <!-- Back Layer Pine Trees -->
+                <Rectangle Canvas.Left="107" Canvas.Top="192" Width="7" Height="16" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.42" />
+                <Path Data="M 110,148 L 84,196 L 136,196 Z M 110,122 L 90,162 L 130,162 Z M 110,100 L 96,132 L 124,132 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.45" />
+
+                <Rectangle Canvas.Left="165" Canvas.Top="196" Width="8" Height="16" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.45" />
+                <Path Data="M 169,144 L 138,200 L 200,200 Z M 169,116 L 144,160 L 194,160 Z M 169,90 L 152,126 L 186,126 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.55" />
+                <Ellipse Canvas.Left="158" Canvas.Top="142" Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.85" />
+                <Ellipse Canvas.Left="174" Canvas.Top="158" Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.85" />
+                <Ellipse Canvas.Left="154" Canvas.Top="178" Width="5"   Height="5"   Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.85" />
+
+                <Rectangle Canvas.Left="976" Canvas.Top="186" Width="8" Height="16" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.42" />
+                <Path Data="M 980,136 L 948,190 L 1012,190 Z M 980,108 L 954,150 L 1006,150 Z M 980,84 L 962,118 L 998,118 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.52" />
+                <Ellipse Canvas.Left="970" Canvas.Top="132" Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.80" />
+                <Ellipse Canvas.Left="986" Canvas.Top="154" Width="5"   Height="5"   Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.80" />
+
+                <!-- Detailed Cabin Silhouette with Taller Chimney Smoke Trail -->
+                <Rectangle Canvas.Left="290" Canvas.Top="116" Width="10" Height="22"
+                           Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.62" />
+                <Ellipse Canvas.Left="293" Canvas.Top="98"  Width="9"  Height="9"  Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.30" />
+                <Ellipse Canvas.Left="302" Canvas.Top="80"  Width="13" Height="11" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.24" />
+                <Ellipse Canvas.Left="314" Canvas.Top="60"  Width="16" Height="13" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.18" />
+                <Ellipse Canvas.Left="328" Canvas.Top="40"  Width="20" Height="15" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.12" />
+
+                <Rectangle Canvas.Left="248" Canvas.Top="148" Width="64" Height="44"
+                           Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.78" />
+                <Line X1="248" Y1="159" X2="312" Y2="159" Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1" Opacity="0.22" />
+                <Line X1="248" Y1="170" X2="312" Y2="170" Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1" Opacity="0.22" />
+                <Line X1="248" Y1="181" X2="312" Y2="181" Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1" Opacity="0.22" />
+                <Rectangle Canvas.Left="256" Canvas.Top="168" Width="14" Height="24"
+                           Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.58" />
+                <Ellipse Canvas.Left="266" Canvas.Top="179" Width="2.5" Height="2.5"
+                         Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.90" />
+                <Rectangle Canvas.Left="280" Canvas.Top="158" Width="20" Height="20"
+                           Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.92" />
+                <Line X1="290" Y1="158" X2="290" Y2="178" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.5" Opacity="0.75" />
+                <Line X1="280" Y1="168" X2="300" Y2="168" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.5" Opacity="0.75" />
+                <Path Data="M 238,150 L 280,116 L 322,150 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.68" />
+                <Path Data="M 236,150 L 280,114 L 324,150"
+                      Stroke="{ThemeResource SystemControlBackgroundAltHighBrush}" StrokeThickness="3.5" StrokeLineJoin="Round" Opacity="0.72" />
+
+                <!-- Front Rolling Snow Hill -->
+                <Path Data="M 0,192 Q 180,154 410,196 T 860,180 Q 1050,160 1200,190 L 1200,240 L 0,240 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.44" />
+                <Path Data="M 0,192 Q 180,154 410,196 T 860,180 Q 1050,160 1200,190"
+                      Stroke="{ThemeResource SystemControlBackgroundAltHighBrush}" StrokeThickness="2" Opacity="0.35" />
+
+                <!-- Front Accent Pine Trees with Ornaments -->
+                <Path Data="M 52,172 L 26,222 L 78,222 Z M 52,146 L 32,186 L 72,186 Z M 52,122 L 38,154 L 66,154 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.72" />
+                <Ellipse Canvas.Left="45" Canvas.Top="170" Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.90" />
+                <Ellipse Canvas.Left="58" Canvas.Top="192" Width="5"   Height="5"   Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.90" />
+                <Ellipse Canvas.Left="39" Canvas.Top="206" Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.90" />
+
+                <Path Data="M 1110,168 L 1078,224 L 1142,224 Z M 1110,138 L 1084,182 L 1136,182 Z M 1110,112 L 1092,148 L 1128,148 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.72" />
+                <Ellipse Canvas.Left="1100" Canvas.Top="160" Width="5"   Height="5"   Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.90" />
+                <Ellipse Canvas.Left="1118" Canvas.Top="188" Width="5"   Height="5"   Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.90" />
+                <Ellipse Canvas.Left="1094" Canvas.Top="204" Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.90" />
+            </Canvas>
+        </Viewbox>
+
+        <!-- 2. NEW YEAR (Jan 1–7) -->
+        <Viewbox x:Name="NewYearArt" Stretch="UniformToFill" Visibility="Collapsed">
+            <Canvas Width="1200" Height="240">
+                <!-- UPPER SKY: Full Firework Canopy & Streamers -->
+                <Ellipse Canvas.Left="150" Canvas.Top="16" Width="60" Height="60"
+                         Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.5" StrokeDashArray="2,3" Opacity="0.52" />
+                <Path Data="M 180,22 L 185,40 L 203,45 L 185,50 L 180,68 L 175,50 L 157,45 L 175,40 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.80" />
+
+                <Ellipse Canvas.Left="388" Canvas.Top="14" Width="46" Height="46"
+                         Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.3" StrokeDashArray="2,3" Opacity="0.42" />
+                <Path Data="M 411,22 L 414,34 L 426,37 L 414,40 L 411,52 L 408,40 L 396,37 L 408,34 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.58" />
+
+                <Ellipse Canvas.Left="574" Canvas.Top="8" Width="52" Height="52"
+                         Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.4" StrokeDashArray="2,3" Opacity="0.48" />
+                <Path Data="M 600,16 L 604,30 L 618,34 L 604,38 L 600,52 L 596,38 L 582,34 L 596,30 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.72" />
+
+                <Ellipse Canvas.Left="762" Canvas.Top="18" Width="40" Height="40"
+                         Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.2" StrokeDashArray="2,3" Opacity="0.40" />
+                <Path Data="M 782,25 L 785,35 L 795,38 L 785,41 L 782,51 L 779,41 L 769,38 L 779,35 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.52" />
+
+                <Ellipse Canvas.Left="980" Canvas.Top="12" Width="60" Height="60"
+                         Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.5" StrokeDashArray="2,3" Opacity="0.55" />
+                <Path Data="M 1010,20 L 1014.5,36 L 1030.5,40.5 L 1014.5,45 L 1010,61 L 1005.5,45 L 989.5,40.5 L 1005.5,36 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.75" />
+
+                <!-- Streamers & Confetti -->
+                <Path Data="M 72,38 Q 84,22 96,34 Q 106,44 116,28" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.8" Opacity="0.55" />
+                <Path Data="M 288,42 Q 298,26 310,38" Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.6" Opacity="0.46" />
+                <Path Data="M 498,32 Q 510,16 522,28" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.8" Opacity="0.52" />
+                <Path Data="M 696,42 Q 706,26 718,38" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.8" Opacity="0.50" />
+                <Path Data="M 886,36 Q 898,20 910,32 Q 920,42 930,26" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.8" Opacity="0.55" />
+                <Path Data="M 1118,38 Q 1128,22 1140,34" Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.6" Opacity="0.46" />
+
+                <Ellipse Canvas.Left="54"   Canvas.Top="24" Width="5" Height="5" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.48" />
+                <Ellipse Canvas.Left="240"  Canvas.Top="44" Width="6" Height="6" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.62" />
+                <Ellipse Canvas.Left="344"  Canvas.Top="56" Width="5" Height="5" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.52" />
+                <Ellipse Canvas.Left="462"  Canvas.Top="64" Width="5" Height="5" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.45" />
+                <Ellipse Canvas.Left="654"  Canvas.Top="34" Width="5.5" Height="5.5" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.55" />
+                <Ellipse Canvas.Left="838"  Canvas.Top="52" Width="5" Height="5" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.45" />
+                <Ellipse Canvas.Left="948"  Canvas.Top="28" Width="5.5" Height="5.5" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.58" />
+                <Ellipse Canvas.Left="1084" Canvas.Top="28" Width="5" Height="5" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.48" />
+
+                <!-- Taller City Skyline Silhouette -->
+                <Path Data="M 0,240 L 0,180 L 50,180 L 50,136 L 96,136 L 96,174 L 150,174 L 150,108 L 198,108 L 198,190 L 280,190 L 280,154 L 340,154 L 340,196 L 860,196 L 860,142 L 910,142 L 910,180 L 980,180 L 980,100 L 1030,100 L 1030,166 L 1100,166 L 1100,130 L 1152,130 L 1152,186 L 1200,186 L 1200,240 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.40" />
+                <Line X1="174" Y1="82" X2="174" Y2="108" Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="2.5" Opacity="0.48" />
+                <Line X1="1005" Y1="72" X2="1005" Y2="100" Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="2.5" Opacity="0.48" />
+
+                <!-- Dense Lit Window Grids -->
+                <Rectangle Canvas.Left="158" Canvas.Top="120" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.72" />
+                <Rectangle Canvas.Left="171" Canvas.Top="120" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.38" />
+                <Rectangle Canvas.Left="184" Canvas.Top="120" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.82" />
+                <Rectangle Canvas.Left="158" Canvas.Top="138" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.42" />
+                <Rectangle Canvas.Left="171" Canvas.Top="138" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.85" />
+                <Rectangle Canvas.Left="184" Canvas.Top="138" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.62" />
+                <Rectangle Canvas.Left="158" Canvas.Top="156" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.78" />
+                <Rectangle Canvas.Left="184" Canvas.Top="156" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.48" />
+                <Rectangle Canvas.Left="158" Canvas.Top="174" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.60" />
+                <Rectangle Canvas.Left="171" Canvas.Top="174" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.80" />
+
+                <Rectangle Canvas.Left="58" Canvas.Top="148" Width="7" Height="8" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.68" />
+                <Rectangle Canvas.Left="72" Canvas.Top="148" Width="7" Height="8" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.38" />
+                <Rectangle Canvas.Left="82" Canvas.Top="164" Width="7" Height="8" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.72" />
+
+                <Rectangle Canvas.Left="988"  Canvas.Top="114" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.82" />
+                <Rectangle Canvas.Left="1001" Canvas.Top="114" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.52" />
+                <Rectangle Canvas.Left="1014" Canvas.Top="114" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.78" />
+                <Rectangle Canvas.Left="988"  Canvas.Top="132" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.38" />
+                <Rectangle Canvas.Left="1001" Canvas.Top="132" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.86" />
+                <Rectangle Canvas.Left="1014" Canvas.Top="132" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.62" />
+                <Rectangle Canvas.Left="988"  Canvas.Top="150" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.74" />
+                <Rectangle Canvas.Left="1014" Canvas.Top="150" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.48" />
+                <Rectangle Canvas.Left="1001" Canvas.Top="168" Width="7" Height="9" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.80" />
+
+                <Rectangle Canvas.Left="1110" Canvas.Top="142" Width="7" Height="8" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.72" />
+                <Rectangle Canvas.Left="1126" Canvas.Top="142" Width="7" Height="8" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.42" />
+                <Rectangle Canvas.Left="1138" Canvas.Top="158" Width="7" Height="8" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.82" />
+            </Canvas>
+        </Viewbox>
+
+        <!-- 3. VALENTINE'S DAY (Feb 10–14) -->
+        <Viewbox x:Name="ValentinesArt" Stretch="UniformToFill" Visibility="Collapsed">
+            <Canvas Width="1200" Height="240">
+                <!-- UPPER SKY: Ribbon Arcs, Floating Hearts & Sparkles -->
+                <Path Data="M 80,44 Q 130,12 180,46" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.6" Opacity="0.34" />
+                <Path Data="M 510,40 Q 600,10 690,42" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.5" Opacity="0.30" />
+                <Path Data="M 1010,36 Q 1068,10 1126,38" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="1.6" Opacity="0.34" />
+
+                <Path Data="M 78,36 C 78,24 62,24 62,36 C 62,46 78,56 78,56 C 78,56 94,46 94,36 C 94,24 78,24 78,36 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.52" />
+                <Path Data="M 336,28 C 336,18 322,18 322,28 C 322,36 336,46 336,46 C 336,46 350,36 350,28 C 350,18 336,18 336,28 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.40" />
+                <Path Data="M 600,26 C 600,16 586,16 586,26 C 586,34 600,44 600,44 C 600,44 614,34 614,26 C 614,16 600,16 600,26 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.56" />
+                <Path Data="M 862,30 C 862,20 848,20 848,30 C 848,38 862,48 862,48 C 862,48 876,38 876,30 C 876,20 862,20 862,30 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.40" />
+                <Path Data="M 1132,32 C 1132,20 1116,20 1116,32 C 1116,42 1132,52 1132,52 C 1132,52 1148,42 1148,32 C 1148,20 1132,20 1132,32 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.52" />
+
+                <!-- Sparkles -->
+                <Path Data="M 210,20 L 212,27 L 219,29 L 212,31 L 210,38 L 208,31 L 201,29 L 208,27 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.58" />
+                <Path Data="M 468,26 L 470,33 L 477,35 L 470,37 L 468,44 L 466,37 L 459,35 L 466,33 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.48" />
+                <Path Data="M 732,22 L 734,29 L 741,31 L 734,33 L 732,40 L 730,33 L 723,31 L 730,29 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.48" />
+                <Path Data="M 960,26 L 962,33 L 969,35 L 962,37 L 960,44 L 958,37 L 951,35 L 958,33 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.58" />
+
+                <!-- Hills & Swirl -->
+                <Path Data="M 0,176 Q 300,108 600,170 T 1200,156 L 1200,240 L 0,240 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.22" />
+                <Path Data="M 0,198 Q 260,144 580,200 T 1200,182 L 1200,240 L 0,240 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.36" />
+                <Path Data="M 0,216 Q 260,168 580,218 T 1200,200"
+                      Stroke="{ThemeResource SystemControlBackgroundAltHighBrush}" StrokeThickness="2" Opacity="0.42" />
+
+                <!-- Lower Hearts with Inner Highlights -->
+                <Path Data="M 140,128 C 140,110 114,110 114,128 C 114,144 140,162 140,162 C 140,162 166,144 166,128 C 166,110 140,110 140,128 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.74" />
+                <Path Data="M 140,132 C 140,122 126,122 126,132 C 126,140 140,150 140,150 C 140,150 154,140 154,132 C 154,122 140,122 140,132 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.38" />
+
+                <Path Data="M 1050,118 C 1050,98 1022,98 1022,118 C 1022,136 1050,156 1050,156 C 1050,156 1078,136 1078,118 C 1078,98 1050,98 1050,118 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.70" />
+                <Path Data="M 1050,122 C 1050,111 1035,111 1035,122 C 1035,132 1050,143 1050,143 C 1050,143 1065,132 1065,122 C 1065,111 1050,111 1050,122 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.38" />
+
+                <Path Data="M 970,154 C 970,142 952,142 952,154 C 952,164 970,176 970,176 C 970,176 988,164 988,154 C 988,142 970,142 970,154 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.48" />
+            </Canvas>
+        </Viewbox>
+
+        <!-- 4. SPRING / EASTER (Apr 1–10) -->
+        <Viewbox x:Name="SpringArt" Stretch="UniformToFill" Visibility="Collapsed">
+            <Canvas Width="1200" Height="240">
+                <!-- UPPER SKY: Clouds, Birds, Petals & Rising Sun -->
+                <Path Data="M 110,44 Q 132,20 162,32 Q 186,12 216,32 Q 242,26 254,46 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.18" />
+                <Path Data="M 860,36 Q 884,14 916,26 Q 940,8 970,26 Q 994,20 1006,40 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.16" />
+
+                <Path Data="M 320,42 Q 328,30 336,40 Q 344,30 352,42"
+                      Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.8" Opacity="0.44" />
+                <Path Data="M 362,28 Q 368,20 374,27 Q 380,20 386,28"
+                      Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.5" Opacity="0.36" />
+                <Path Data="M 760,34 Q 768,22 776,32 Q 784,22 792,34"
+                      Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.8" Opacity="0.44" />
+
+                <Ellipse Canvas.Left="248"  Canvas.Top="36" Width="8" Height="4.5" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.48" />
+                <Ellipse Canvas.Left="462"  Canvas.Top="44" Width="7" Height="4"   Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.42" />
+                <Ellipse Canvas.Left="710"  Canvas.Top="28" Width="8" Height="4.5" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.48" />
+                <Ellipse Canvas.Left="1064" Canvas.Top="36" Width="7" Height="4"   Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.44" />
+
+                <Ellipse Canvas.Left="530" Canvas.Top="98" Width="140" Height="140"
+                         Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.16" />
+                <Ellipse Canvas.Left="556" Canvas.Top="124" Width="88" Height="88"
+                         Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.20" />
+                <Line X1="600" Y1="62" X2="600" Y2="84" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="2.5" StrokeStartLineCap="Round" Opacity="0.35" />
+                <Line X1="526" Y1="80" X2="538" Y2="96" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="2.5" StrokeStartLineCap="Round" Opacity="0.30" />
+                <Line X1="674" Y1="80" X2="662" Y2="96" Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" StrokeThickness="2.5" StrokeStartLineCap="Round" Opacity="0.30" />
+
+                <!-- Hills -->
+                <Path Data="M 0,172 Q 260,104 560,168 T 1200,152 L 1200,240 L 0,240 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.22" />
+                <Path Data="M 0,196 Q 220,150 500,198 T 1200,180 L 1200,240 L 0,240 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.38" />
+
+                <!-- Larger Decorated Easter Eggs -->
+                <Ellipse Canvas.Left="110" Canvas.Top="146" Width="32" Height="44"
+                         Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.74" />
+                <Line X1="112" Y1="164" X2="140" Y2="164" Stroke="{ThemeResource SystemControlBackgroundAltHighBrush}" StrokeThickness="2.5" Opacity="0.78" />
+                <Path Data="M 112,176 L 118,170 L 126,176 L 134,170 L 140,176"
+                      Stroke="{ThemeResource SystemControlBackgroundAltHighBrush}" StrokeThickness="2" Opacity="0.78" />
+
+                <Ellipse Canvas.Left="156" Canvas.Top="158" Width="26" Height="36"
+                         Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.54" />
+                <Ellipse Canvas.Left="164" Canvas.Top="170" Width="4" Height="4" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.82" />
+                <Ellipse Canvas.Left="172" Canvas.Top="178" Width="4" Height="4" Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.82" />
+
+                <Ellipse Canvas.Left="1038" Canvas.Top="140" Width="32" Height="44"
+                         Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.74" />
+                <Path Data="M 1040,160 L 1047,154 L 1054,160 L 1061,154 L 1068,160"
+                      Stroke="{ThemeResource SystemControlBackgroundAltHighBrush}" StrokeThickness="2" Opacity="0.82" />
+                <Line X1="1042" Y1="172" X2="1066" Y2="172" Stroke="{ThemeResource SystemControlBackgroundAltHighBrush}" StrokeThickness="2.2" Opacity="0.72" />
+
+                <!-- Grass Tufts & Tulip Blossoms -->
+                <Path Data="M 86,192 Q 80,172 74,166 M 86,192 Q 92,176 98,170"
+                      Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="2.2" Opacity="0.48" />
+                <Path Data="M 1094,184 Q 1088,164 1082,158 M 1094,184 Q 1100,168 1106,162"
+                      Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="2.2" Opacity="0.48" />
+                <Ellipse Canvas.Left="1078" Canvas.Top="150" Width="7" Height="7" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.68" />
+                <Ellipse Canvas.Left="70"   Canvas.Top="158" Width="7" Height="7" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.68" />
+            </Canvas>
+        </Viewbox>
+
+        <!-- 5. HALLOWEEN (Oct 24–31) -->
+        <Viewbox x:Name="HalloweenArt" Stretch="UniformToFill" Visibility="Collapsed">
+            <Canvas Width="1200" Height="240">
+                <!-- UPPER SKY: Moon with Halo, Night Cloud Wisps, Bats & Stars -->
+                <Ellipse Canvas.Left="952" Canvas.Top="8" Width="76" Height="76"
+                         Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.10" />
+                <Path Data="M 980,22 A 24,24 0 1,0 1008,64 A 18,18 0 1,1 980,22 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.44" />
+
+                <Path Data="M 70,42 Q 96,24 128,36 Q 150,24 176,38 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.16" />
+                <Path Data="M 510,36 Q 538,18 572,30 Q 598,18 626,34 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.15" />
+
+                <Ellipse Canvas.Left="60"   Canvas.Top="24" Width="4"   Height="4"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.44" />
+                <Ellipse Canvas.Left="190"  Canvas.Top="28" Width="4"   Height="4"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.46" />
+                <Ellipse Canvas.Left="370"  Canvas.Top="18" Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.40" />
+                <Ellipse Canvas.Left="670"  Canvas.Top="24" Width="4"   Height="4"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.44" />
+                <Ellipse Canvas.Left="880"  Canvas.Top="32" Width="4.5" Height="4.5" Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.42" />
+                <Ellipse Canvas.Left="1110" Canvas.Top="22" Width="4"   Height="4"   Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.44" />
+
+                <!-- Flock of Bats -->
+                <Path Data="M 138,68 Q 148,56 158,66 Q 168,56 178,68 Q 166,65 158,74 Q 150,65 138,68 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.44" />
+                <Path Data="M 218,46 Q 232,30 246,44 Q 260,30 274,46 Q 258,42 246,54 Q 234,42 218,46 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.60" />
+                <Path Data="M 718,52 Q 729,40 740,50 Q 751,40 762,52 Q 748,49 740,58 Q 732,49 718,52 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.42" />
+                <Path Data="M 918,58 Q 930,44 942,56 Q 954,44 966,58 Q 952,55 942,64 Q 932,55 918,58 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.54" />
+
+                <!-- Back Hill -->
+                <Path Data="M 0,174 Q 240,94 520,168 T 1200,148 L 1200,240 L 0,240 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.30" />
+
+                <!-- Taller Bare Spooky Tree -->
+                <Path Data="M 290,176 L 296,112 L 272,88 M 296,130 L 318,108 M 293,146 L 274,132 M 296,112 L 306,86"
+                      Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0.44" />
+
+                <!-- Minimal Picket Fence Silhouette -->
+                <Path Data="M 800,178 L 800,152 L 806,144 L 812,152 L 812,178 M 824,178 L 824,152 L 830,144 L 836,152 L 836,178 M 848,178 L 848,152 L 854,144 L 860,152 L 860,178 M 792,162 L 868,162"
+                      Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="2" Opacity="0.35" />
+
+                <!-- Front Hill -->
+                <Path Data="M 0,198 Q 300,144 640,196 T 1200,182 L 1200,240 L 0,240 Z"
+                      Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.52" />
+
+                <!-- Larger Jack-o'-lanterns -->
+                <Ellipse Canvas.Left="104" Canvas.Top="154" Width="56" Height="42"
+                         Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.84" />
+                <Ellipse Canvas.Left="117" Canvas.Top="154" Width="30" Height="42"
+                         Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.2" Opacity="0.28" />
+                <Rectangle Canvas.Left="128" Canvas.Top="142" Width="8" Height="14"
+                           Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.74" />
+                <Path Data="M 116,170 L 122,162 L 128,170 Z M 136,170 L 142,162 L 148,170 Z M 118,180 Q 132,192 146,180 L 140,184 L 132,180 L 124,184 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.92" />
+
+                <Ellipse Canvas.Left="1032" Canvas.Top="148" Width="62" Height="46"
+                         Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Opacity="0.84" />
+                <Ellipse Canvas.Left="1046" Canvas.Top="148" Width="34" Height="46"
+                         Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}" StrokeThickness="1.2" Opacity="0.28" />
+                <Rectangle Canvas.Left="1059" Canvas.Top="136" Width="8" Height="14"
+                           Fill="{ThemeResource SystemControlForegroundBaseHighBrush}" Opacity="0.74" />
+                <Path Data="M 1046,166 L 1052,158 L 1058,166 Z M 1068,166 L 1074,158 L 1080,166 Z M 1048,176 Q 1063,188 1078,176 L 1071,180 L 1063,176 L 1055,180 Z"
+                      Fill="{ThemeResource SystemControlBackgroundAltHighBrush}" Opacity="0.92" />
+            </Canvas>
+        </Viewbox>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,527 @@
+﻿<Page
+    x:Class="PrismStore.Welcome"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    xmlns:controls="using:PrismStore.Controls">
+
+    <Grid x:Name="RootPageGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="AdaptiveStates">
+                <!-- 1. Short window (height < 500px): Collapse icons, center text -->
+                <VisualState x:Name="ShortWindowState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowHeight="0" MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ContentGrid.Margin" Value="24,16,24,24" />
+                        <Setter Target="VisualStageGrid.Visibility" Value="Collapsed" />
+
+                        <Setter Target="TextStageGrid.(Grid.Row)" Value="0" />
+                        <Setter Target="TextStageGrid.(Grid.RowSpan)" Value="2" />
+                        <Setter Target="TextStageGrid.(Grid.Column)" Value="0" />
+                        <Setter Target="TextStageGrid.(Grid.ColumnSpan)" Value="2" />
+                        <Setter Target="TextStageGrid.Margin" Value="0" />
+                        <Setter Target="TextStageGrid.VerticalAlignment" Value="Center" />
+
+                        <Setter Target="RightTextPanel.HorizontalAlignment" Value="Center" />
+                        <Setter Target="StepDotsPanel.HorizontalAlignment" Value="Center" />
+                        <Setter Target="SlideTitleText.TextAlignment" Value="Center" />
+                        <Setter Target="SlideTitleText.FontSize" Value="26" />
+                        <Setter Target="SlideSubtitleText.TextAlignment" Value="Center" />
+                        <Setter Target="SlideSubtitleText.FontSize" Value="14" />
+                        <Setter Target="FinalSetupOptionsPanel.HorizontalAlignment" Value="Center" />
+                        <Setter Target="ActionButtonsPanel.HorizontalAlignment" Value="Center" />
+                        <Setter Target="CornerBrandDock.Margin" Value="0,0,16,14" />
+                    </VisualState.Setters>
+                </VisualState>
+
+                <!-- 2. Narrow & Tall (mobile portrait: width < 820, height >= 500): Top/Bottom -->
+                <VisualState x:Name="NarrowTallState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" MinWindowHeight="500" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ContentGrid.Margin" Value="20,12,20,24" />
+                        <Setter Target="VisualStageGrid.Visibility" Value="Visible" />
+                        <Setter Target="VisualStageGrid.(Grid.Row)" Value="0" />
+                        <Setter Target="VisualStageGrid.(Grid.RowSpan)" Value="1" />
+                        <Setter Target="VisualStageGrid.(Grid.Column)" Value="0" />
+                        <Setter Target="VisualStageGrid.(Grid.ColumnSpan)" Value="2" />
+                        <Setter Target="VisualStageGrid.Margin" Value="0,0,0,12" />
+
+                        <Setter Target="TextStageGrid.(Grid.Row)" Value="1" />
+                        <Setter Target="TextStageGrid.(Grid.RowSpan)" Value="1" />
+                        <Setter Target="TextStageGrid.(Grid.Column)" Value="0" />
+                        <Setter Target="TextStageGrid.(Grid.ColumnSpan)" Value="2" />
+                        <Setter Target="TextStageGrid.Margin" Value="0,8,0,0" />
+                        <Setter Target="TextStageGrid.VerticalAlignment" Value="Center" />
+
+                        <Setter Target="RightTextPanel.HorizontalAlignment" Value="Center" />
+                        <Setter Target="StepDotsPanel.HorizontalAlignment" Value="Center" />
+                        <Setter Target="SlideTitleText.TextAlignment" Value="Center" />
+                        <Setter Target="SlideTitleText.FontSize" Value="24" />
+                        <Setter Target="SlideSubtitleText.TextAlignment" Value="Center" />
+                        <Setter Target="SlideSubtitleText.FontSize" Value="14" />
+                        <Setter Target="FinalSetupOptionsPanel.HorizontalAlignment" Value="Center" />
+                        <Setter Target="ActionButtonsPanel.HorizontalAlignment" Value="Center" />
+                        <Setter Target="CornerBrandDock.Margin" Value="0,0,16,14" />
+                    </VisualState.Setters>
+                </VisualState>
+
+                <!-- 3. Wide & Tall (desktop: width >= 820, height >= 500): Left/Right -->
+                <VisualState x:Name="WideTallState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="820" MinWindowHeight="500" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="ContentGrid.Margin" Value="48,24,56,36" />
+                        <Setter Target="VisualStageGrid.Visibility" Value="Visible" />
+                        <Setter Target="VisualStageGrid.(Grid.Row)" Value="0" />
+                        <Setter Target="VisualStageGrid.(Grid.RowSpan)" Value="2" />
+                        <Setter Target="VisualStageGrid.(Grid.Column)" Value="0" />
+                        <Setter Target="VisualStageGrid.(Grid.ColumnSpan)" Value="1" />
+                        <Setter Target="VisualStageGrid.Margin" Value="0,0,32,0" />
+
+                        <Setter Target="TextStageGrid.(Grid.Row)" Value="0" />
+                        <Setter Target="TextStageGrid.(Grid.RowSpan)" Value="2" />
+                        <Setter Target="TextStageGrid.(Grid.Column)" Value="1" />
+                        <Setter Target="TextStageGrid.(Grid.ColumnSpan)" Value="1" />
+                        <Setter Target="TextStageGrid.Margin" Value="0" />
+                        <Setter Target="TextStageGrid.VerticalAlignment" Value="Center" />
+
+                        <Setter Target="RightTextPanel.HorizontalAlignment" Value="Left" />
+                        <Setter Target="StepDotsPanel.HorizontalAlignment" Value="Left" />
+                        <Setter Target="SlideTitleText.TextAlignment" Value="Left" />
+                        <Setter Target="SlideTitleText.FontSize" Value="34" />
+                        <Setter Target="SlideSubtitleText.TextAlignment" Value="Left" />
+                        <Setter Target="SlideSubtitleText.FontSize" Value="16" />
+                        <Setter Target="FinalSetupOptionsPanel.HorizontalAlignment" Value="Left" />
+                        <Setter Target="ActionButtonsPanel.HorizontalAlignment" Value="Left" />
+                        <Setter Target="CornerBrandDock.Margin" Value="0,0,28,22" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Custom Extended Title Bar -->
+        <Grid x:Name="TopBarGrid"
+              Background="{ThemeResource SystemControlBackgroundAltHighBrush}"
+              Padding="0,0,138,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="48" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="BackButton"
+                    Grid.Column="0"
+                    Width="48"
+                    Height="48"
+                    Background="Transparent"
+                    Visibility="Collapsed"
+                    Click="BackButton_Click">
+                <SymbolIcon Symbol="Back" />
+            </Button>
+
+            <Grid x:Name="AppTitleBarDragRegion"
+                  Grid.Column="1"
+                  Background="Transparent">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="ms-appx:///Assets/PrismStore.png" Width="32" Height="32" VerticalAlignment="Center" />
+                    <TextBlock Text="PrismStore Setup" Style="{StaticResource TitleTextBlockStyle}" FontSize="16" VerticalAlignment="Center" Margin="12,0,0,0" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Responsive Onboarding Stage (Left/Right on Desktop, Top/Bottom on Mobile) -->
+        <Grid x:Name="ContentGrid" Grid.Row="1" Margin="48,24,56,36">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1.1*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.15*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ========================================== -->
+            <!-- VISUAL STAGE (LEFT ON DESKTOP, TOP MOBILE) -->
+            <!-- ========================================== -->
+            <Viewbox x:Name="VisualStageGrid"
+         Grid.Row="0"
+         Grid.RowSpan="2"
+         Grid.Column="0"
+         Stretch="Uniform"
+         StretchDirection="DownOnly"
+         HorizontalAlignment="Center"
+         VerticalAlignment="Center"
+         Margin="0,0,32,0">
+                <Grid Width="480" Height="420">
+
+                    <!-- 1. Bigger Borderless PrismStore Icon (200x200, No Background) -->
+                    <Grid x:Name="MainIconContainer"
+                      Width="200"
+                      Height="200"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Canvas.ZIndex="1"
+                      RenderTransformOrigin="0.5,0.5"
+                      Opacity="0">
+                        <Grid.RenderTransform>
+                            <CompositeTransform ScaleX="0.78" ScaleY="0.78" />
+                        </Grid.RenderTransform>
+
+                        <Image Source="ms-appx:///Assets/PrismStore.png" Stretch="Uniform" />
+                    </Grid>
+
+                    <!-- 2. Tightly Clustered Borderless Catalog Icons (Steps 0 & 6) -->
+                    <Canvas x:Name="OrbitIconsCanvas"
+                        Width="380"
+                        Height="380"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Canvas.ZIndex="2"
+                        Opacity="0">
+                        <Canvas.RenderTransform>
+                            <CompositeTransform CenterX="190" CenterY="190" />
+                        </Canvas.RenderTransform>
+                    </Canvas>
+
+                    <!-- 3. 3D Circular Ring Carousel IN FRONT of Main Icon (Step 1) -->
+                    <Canvas x:Name="Ring3DCanvas"
+                        Width="480"
+                        Height="340"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Canvas.ZIndex="3"
+                        Opacity="0"
+                        Visibility="Collapsed">
+                        <Canvas.RenderTransform>
+                            <CompositeTransform CenterX="240" CenterY="170" />
+                        </Canvas.RenderTransform>
+                    </Canvas>
+
+                    <!-- 4. Discord Account Overlay Badge (Step 2) -->
+                    <Grid x:Name="DiscordOverlayContainer"
+                      Width="96"
+                      Height="96"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Margin="128,120,0,0"
+                      Canvas.ZIndex="4"
+                      RenderTransformOrigin="0.5,0.5"
+                      Opacity="0"
+                      Visibility="Collapsed">
+                        <Grid.RenderTransform>
+                            <CompositeTransform ScaleX="0.5" ScaleY="0.5" />
+                        </Grid.RenderTransform>
+
+                        <Border Background="#5865F2"
+                            BorderBrush="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+                            BorderThickness="4"
+                            Padding="18">
+                            <Path Fill="White"
+                              Stretch="Uniform"
+                              Data="M 20.317 4.37 a 19.791 19.791 0 0 0 -4.885 -1.515 a 0.074 0.074 0 0 0 -0.079 0.037 c -0.21 0.375 -0.444 0.864 -0.608 1.25 a 18.27 18.27 0 0 0 -5.487 0 a 12.64 12.64 0 0 0 -0.617 -1.25 a 0.077 0.077 0 0 0 -0.079 -0.037 A 19.736 19.736 0 0 0 3.677 4.37 a 0.07 0.07 0 0 0 -0.032 0.027 C 0.533 9.046 -0.32 13.58 0.099 18.057 a 0.082 0.082 0 0 0 0.031 0.057 a 19.9 19.9 0 0 0 5.993 3.03 a 0.078 0.078 0 0 0 0.084 -0.028 a 14.09 14.09 0 0 0 1.226 -1.994 a 0.076 0.076 0 0 0 -0.041 -0.106 a 13.107 13.107 0 0 1 -1.872 -0.892 a 0.077 0.077 0 0 1 -0.008 -0.128 a 10.2 10.2 0 0 0 0.372 -0.292 a 0.074 0.074 0 0 1 0.077 -0.01 c 3.928 1.793 8.18 1.793 12.061 0 a 0.074 0.074 0 0 1 0.078 0.01 c 0.12 0.098 0.246 0.198 0.373 0.292 a 0.077 0.077 0 0 1 -0.006 0.127 a 12.299 12.299 0 0 1 -1.873 0.892 a 0.077 0.077 0 0 0 -0.041 0.107 c 0.36 0.698 0.772 1.362 1.225 1.993 a 0.076 0.076 0 0 0 0.084 0.028 a 19.839 19.839 0 0 0 6.002 -3.03 a 0.077 0.077 0 0 0 0.032 -0.054 c 0.5 -5.177 -0.838 -9.674 -3.549 -13.66 a 0.061 0.061 0 0 0 -0.031 -0.028 Z M 8.02 15.33 c -1.183 0 -2.157 -1.085 -2.157 -2.419 c 0 -1.333 0.956 -2.419 2.157 -2.419 c 1.21 0 2.176 1.096 2.157 2.42 c 0 1.333 -0.956 2.418 -2.157 2.418 Z m 7.975 0 c -1.183 0 -2.157 -1.085 -2.157 -2.419 c 0 -1.333 0.955 -2.419 2.157 -2.419 c 1.21 0 2.176 1.096 2.157 2.42 c 0 1.333 -0.946 2.418 -2.157 2.418 Z" />
+                        </Border>
+                    </Grid>
+
+                    <!-- 5. App Uploader Preview Mockup (Step 3) -->
+                    <Grid x:Name="UploaderVisualContainer"
+                      MaxWidth="390"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Canvas.ZIndex="4"
+                      Opacity="0"
+                      Visibility="Collapsed"
+                      RenderTransformOrigin="0.5,0.5">
+                        <Grid.RenderTransform>
+                            <CompositeTransform />
+                        </Grid.RenderTransform>
+
+                        <Border Padding="22">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                    <FontIcon Glyph="&#xE898;" FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" FontSize="18" Margin="0,0,10,0" />
+                                    <TextBlock Text="Package Submission" Style="{StaticResource SubtitleTextBlockStyle}" FontWeight="SemiBold" />
+                                </StackPanel>
+
+                                <Border BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" Padding="10,8" Margin="0,0,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="Application Title" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+                                        <TextBlock Text="Prism Notes UWP" Style="{StaticResource BodyTextBlockStyle}" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" Padding="10,8">
+                                        <StackPanel>
+                                            <TextBlock Text="Version" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+                                            <TextBlock Text="2.4.0.0" Style="{StaticResource BodyTextBlockStyle}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="2" BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" Padding="10,8">
+                                        <StackPanel>
+                                            <TextBlock Text="Framework" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+                                            <TextBlock Text="Windows 10 UWP" Style="{StaticResource BodyTextBlockStyle}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+
+                                <Border BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" Padding="10,8" Margin="0,0,0,16">
+                                    <StackPanel>
+                                        <TextBlock Text="Package URL" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+                                        <TextBlock Text="https://cdn.gdcr.dev/packages/PrismNotes.appxbundle" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="{ThemeResource SystemControlBackgroundAccentBrush}" Padding="14,8" HorizontalAlignment="Left">
+                                    <TextBlock Text="Submit Application" Foreground="White" FontWeight="SemiBold" FontSize="13" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- 6. Placeholder Review Cards Preview (Step 4) -->
+                    <StackPanel x:Name="ReviewsVisualContainer"
+                            MaxWidth="400"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Canvas.ZIndex="4"
+                            Opacity="0"
+                            Visibility="Collapsed"
+                            RenderTransformOrigin="0.5,0.5">
+                        <StackPanel.RenderTransform>
+                            <CompositeTransform />
+                        </StackPanel.RenderTransform>
+
+                        <Border Padding="16" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid Width="38" Height="38" Background="{ThemeResource SystemAccentColorDark1}" Margin="0,0,12,0">
+                                        <FontIcon Glyph="&#xE77B;" FontFamily="Segoe MDL2 Assets" Foreground="White" FontSize="16" />
+                                    </Grid>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="User" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}" />
+                                        </StackPanel>
+                                        <TextBlock Text="★★★★★  •  2 hours ago" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Grid.Row="1" Text="Super clean UWP client! Sideloads packages smoothly and runs great on 1507." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}" TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="16">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid Width="38" Height="38" Background="{ThemeResource SystemControlBackgroundAccentBrush}" Margin="0,0,12,0">
+                                        <FontIcon Glyph="&#xE77B;" FontFamily="Segoe MDL2 Assets" Foreground="White" FontSize="16" />
+                                    </Grid>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="User" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}" />
+                                        <TextBlock Text="★★★★★  •  Just now" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Grid.Row="1" Text="Love seeing synced avatars and instant feedback right on the app page!" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}" TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 7. Live Animated App Updates Preview (Step 5) -->
+                    <StackPanel x:Name="UpdatesVisualContainer"
+                            MaxWidth="400"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Canvas.ZIndex="4"
+                            Opacity="0"
+                            Visibility="Collapsed"
+                            RenderTransformOrigin="0.5,0.5">
+                        <StackPanel.RenderTransform>
+                            <CompositeTransform />
+                        </StackPanel.RenderTransform>
+
+                        <Border Padding="16" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="48" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Image Grid.Column="0" Source="ms-appx:///Assets/PrismStore.png" Width="48" Height="48" Stretch="Uniform" />
+
+                                <StackPanel Grid.Column="1" Margin="14,0,14,0" VerticalAlignment="Center">
+                                    <TextBlock Text="PrismStore" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock x:Name="MockUpdate1Status" Text="Downloading update... 68%" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" Margin="0,2,0,6" />
+                                    <ProgressBar x:Name="MockUpdate1Bar" Value="68" Maximum="100" />
+                                </StackPanel>
+
+                                <Border Grid.Column="2" Background="{ThemeResource SystemControlBackgroundBaseLowBrush}" Padding="10,5" VerticalAlignment="Center">
+                                    <TextBlock x:Name="MockUpdate1Badge" Text="Updating" Style="{StaticResource CaptionTextBlockStyle}" />
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <Border Padding="16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="48" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Image Grid.Column="0" Source="ms-appx:///Assets/PrismStore.png" Width="48" Height="48" Stretch="Uniform" />
+
+                                <StackPanel Grid.Column="1" Margin="14,0,14,0" VerticalAlignment="Center">
+                                    <TextBlock Text="Placeholder xD" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock x:Name="MockUpdate2Status" Text="Verifying package certificate..." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,2,0,6" />
+                                    <ProgressBar x:Name="MockUpdate2Bar" Value="35" Maximum="100" />
+                                </StackPanel>
+
+                                <Border Grid.Column="2" Background="{ThemeResource SystemControlBackgroundBaseLowBrush}" Padding="10,5" VerticalAlignment="Center">
+                                    <TextBlock x:Name="MockUpdate2Badge" Text="Queued" Style="{StaticResource CaptionTextBlockStyle}" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                </Grid>
+            </Viewbox>
+
+            <!-- =================================================== -->
+            <!-- TEXT STAGE (RIGHT ON DESKTOP, BOTTOM-MIDDLE MOBILE) -->
+            <!-- =================================================== -->
+            <Grid x:Name="TextStageGrid"
+                  Grid.Row="0"
+                  Grid.RowSpan="2"
+                  Grid.Column="1"
+                  VerticalAlignment="Center">
+                <StackPanel x:Name="RightTextPanel"
+                            MaxWidth="460"
+                            HorizontalAlignment="Left"
+                            RenderTransformOrigin="0.5,0.5">
+                    <StackPanel.RenderTransform>
+                        <CompositeTransform />
+                    </StackPanel.RenderTransform>
+
+                    <!-- Step Indicator Pills -->
+                    <StackPanel x:Name="StepDotsPanel" Orientation="Horizontal" Margin="0,0,0,18" />
+
+                    <!-- Title (Light Weight) -->
+                    <TextBlock x:Name="SlideTitleText"
+                               Text="Welcome to PrismStore"
+                               Style="{StaticResource TitleTextBlockStyle}"
+                               FontSize="34"
+                               FontWeight="Light"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,12" />
+
+                    <!-- Subtitle (Normal Weight) -->
+                    <TextBlock x:Name="SlideSubtitleText"
+                               Text="The GDCR's UWP Store built for Windows 10."
+                               Style="{StaticResource BodyTextBlockStyle}"
+                               FontSize="16"
+                               FontWeight="Normal"
+                               Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
+                               TextWrapping="Wrap"
+                               LineHeight="24"
+                               Margin="0,0,0,28" />
+
+
+                    <!-- Primary Action Buttons (Next / Finish) -->
+                    <StackPanel x:Name="ActionButtonsPanel" Orientation="Horizontal">
+                        <Button x:Name="PrimaryActionButton"
+                                Content="Next"
+                                Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                                Foreground="White"
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                Padding="28,10"
+                                MinWidth="132"
+                                Click="PrimaryActionButton_Click" />
+
+                        <Button x:Name="OpenSettingsButton"
+                                Content="Open Settings"
+                                Margin="12,0,0,0"
+                                FontSize="15"
+                                Padding="18,10"
+                                Visibility="Collapsed"
+                                Click="OpenSettingsButton_Click" />
+
+                        <Button x:Name="SkipButton"
+                                Content="Skip"
+                                Margin="12,0,0,0"
+                                FontSize="15"
+                                Padding="18,10"
+                                Click="SkipButton_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Bottom-Right Corner Brand Dock (PrismStore + NeonStore side-by-side when Main Icon is off-center) -->
+        <StackPanel x:Name="CornerBrandDock"
+                    Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,28,22"
+                    Opacity="0"
+                    Visibility="Collapsed"
+                    RenderTransformOrigin="0.5,0.5">
+            <StackPanel.RenderTransform>
+                <CompositeTransform />
+            </StackPanel.RenderTransform>
+
+            <Image x:Name="CornerPrismIcon"
+                   Source="ms-appx:///Assets/PrismStore.png"
+                   Width="36"
+                   Height="36"
+                   Stretch="Uniform"
+                   Margin="0,0,10,0" />
+
+            <Image x:Name="CornerNeonIcon"
+                   Source="ms-appx:///Assets/NeonStore.png"
+                   Width="36"
+                   Height="36"
+                   Stretch="Uniform"
+                   ImageFailed="CornerNeonIcon_ImageFailed" />
+        </StackPanel>
+        <controls:HolidayFooterArt x:Name="HolidayArt"
+                           Grid.Row="1"
+                           VerticalAlignment="Bottom"
+                           HorizontalAlignment="Stretch"
+                           Canvas.ZIndex="-1"
+                           IsHitTestVisible="False" />
+    </Grid>
+</Page>

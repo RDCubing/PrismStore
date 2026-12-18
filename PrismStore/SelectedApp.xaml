@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
+    xmlns:controls="using:PrismStore.Controls"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
     <Grid x:Name="RootPageGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
@@ -38,6 +39,7 @@
             <RowDefinition Height="48" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
+        
 
         <Grid x:Name="TopBarGrid"
               Background="{ThemeResource SystemControlBackgroundAltHighBrush}"
@@ -356,5 +358,11 @@
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>
+        <controls:HolidayFooterArt x:Name="HolidayArt"
+                           Grid.Row="1"
+                           VerticalAlignment="Bottom"
+                           HorizontalAlignment="Stretch"
+                           Canvas.ZIndex="-1"
+                           IsHitTestVisible="False" />
     </Grid>
 </Page>

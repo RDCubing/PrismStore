@@ -18,6 +18,7 @@ using PrismStore.Services;
 using Windows.UI;
 using Windows.ApplicationModel.Core;
 using System.Reflection;
+using Windows.Storage;
 
 namespace PrismStore
 {
@@ -44,6 +45,8 @@ namespace PrismStore
         /// will be used such as when the application is launched to open a specific file.
         /// </summary>
         /// <param name="e">Details about the launch request and process.</param>
+        public static bool HasPendingUpdate { get; set; } = false;
+
         protected override async void OnLaunched(LaunchActivatedEventArgs e)
         {
             Frame rootFrame = Window.Current.Content as Frame;
@@ -63,9 +66,31 @@ namespace PrismStore
 
             if (e.PrelaunchActivated == false)
             {
+                var localSettings = ApplicationData.Current.LocalSettings.Values;
+
+                if (!localSettings.ContainsKey("AutoUpdate"))
+                    localSettings["AutoUpdate"] = true;
+
+                if (!localSettings.ContainsKey("Toast"))
+                    localSettings["Toast"] = true;
+                if (!localSettings.ContainsKey("HolidayThemes"))
+                    localSettings["HolidayThemes"] = true;
+
+
+                bool isNewVersion = !localSettings.ContainsKey("HasOpened");
+                bool autoUpdate = (bool?)localSettings["AutoUpdate"] ?? true;
+
                 if (rootFrame.Content == null)
                 {
-                    rootFrame.Navigate(typeof(MainPage), e.Arguments);
+                    if (isNewVersion)
+                    {
+                        localSettings["HasOpened"] = true;
+                        rootFrame.Navigate(typeof(Welcome), e.Arguments);
+                    }
+                    else
+                    {
+                        rootFrame.Navigate(typeof(MainPage), e.Arguments);
+                    }
                 }
 
                 // Activate the window for normal interactive user launches
@@ -81,7 +106,28 @@ namespace PrismStore
                 TileService.UpdateRandomAppsQueue();
                 await AuthService.LogoutIfExpired();
                 await DownloadHistoryService.Instance.LoadAsync();
-                await AutoUpdateService.CheckAsync(showPromptIfAvailable: true);
+
+                if (autoUpdate)
+                {
+                    var updateResult = await AutoUpdateService.CheckAsync(showPromptIfAvailable: false);
+
+                    if (updateResult == UpdateResult.Available)
+                    {
+                        if (rootFrame.Content is Welcome)
+                        {
+                            // Defer until the user exits Welcome
+                            HasPendingUpdate = true;
+                        }
+                        else
+                        {
+                            rootFrame.Navigate(typeof(UpdateAvailablePage), new UpdateAvailablePageArgs
+                            {
+                                LatestVersion = AutoUpdateService.LatestVersion,
+                                DownloadUrl = AutoUpdateService.DownloadUrl
+                            });
+                        }
+                    }
+                }
             }
         }
 

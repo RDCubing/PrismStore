@@ -36,6 +36,7 @@ using Windows.Networking.Connectivity;
 using System.Runtime.InteropServices;
 using Windows.System.Diagnostics;
 using Windows.UI.ViewManagement;
+using PrismStore.Controls;
 
 namespace PrismStore
 {
@@ -223,8 +224,14 @@ namespace PrismStore
         private readonly Queue<AppUpdateItem> _updateQueue = new Queue<AppUpdateItem>();
         private bool _isProcessingUpdateQueue = false;
         private const string AcrylicModeSettingKey = "PrismStore_AcrylicMode";
+        private const string AutoUpdateSettingKey = "AutoUpdate";
+        private const string ToastSettingKey = "Toast";
+
+        private bool _isInitializingToggles = false;
         private readonly UISettings _uiSettings = new UISettings();
         private bool _isInitializingAcrylicCombo = false;
+        private bool _openSettingsOnLoad = false;
+        private bool _isLoadingSettings = false;
 
         public MainPage()
         {
@@ -234,12 +241,53 @@ namespace PrismStore
             ApplyAcrylicBackgroundsIfSupported();
             SetupCustomTitleBar();
             InitializeAcrylicSettings();
+            InitializePreferenceToggles();
             AppUpdatesListView.ItemsSource = _availableUpdates;
             AccountAvatarImage.ImageFailed += (s, e) =>
             {
                 AccountAvatarImage.Source = null;
                 AccountAvatarImage.Visibility = Visibility.Collapsed;
             };
+        }
+
+        private void InitializePreferenceToggles()
+        {
+            _isInitializingToggles = true;
+
+            if (AutoUpdateToggle != null)
+            {
+                object autoUpdate = ApplicationData.Current.LocalSettings.Values[AutoUpdateSettingKey];
+                AutoUpdateToggle.IsOn = autoUpdate == null ? true : (bool)autoUpdate;
+            }
+
+            if (ToastToggle != null)
+            {
+                object toast = ApplicationData.Current.LocalSettings.Values[ToastSettingKey];
+                ToastToggle.IsOn = toast == null ? true : (bool)toast;
+            }
+
+            _isInitializingToggles = false;
+        }
+
+        private void AutoUpdateToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (_isInitializingToggles) return;
+            ApplicationData.Current.LocalSettings.Values[AutoUpdateSettingKey] = AutoUpdateToggle.IsOn;
+        }
+
+        private void ToastToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (_isInitializingToggles) return;
+            ApplicationData.Current.LocalSettings.Values[ToastSettingKey] = ToastToggle.IsOn;
+        }
+
+        private void ShowToastIfEnabled(string title, string message, string imagePath = null)
+        {
+            bool toast = (bool?)ApplicationData.Current.LocalSettings.Values[ToastSettingKey] ?? true;
+            if (toast)
+            {
+                ToastService.Show(title, message, imagePath);
+            }
         }
 
         private void LoadDeviceSpecifications()
@@ -467,6 +515,11 @@ namespace PrismStore
             }
         }
 
+        private void OpenWelcomeSetupButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(Welcome), "FromSettings");
+        }
+
         private void SetupCustomTitleBar()
         {
             var coreTitleBar = CoreApplication.GetCurrentView().TitleBar;
@@ -503,6 +556,11 @@ namespace PrismStore
             {
                 Window.Current.SetTitleBar(AppTitleBarDragRegion);
             }
+
+            _openSettingsOnLoad = (e.Parameter is string param && param == "OpenSettings");
+
+            InitializeAcrylicSettings();
+            InitializePreferenceToggles();
             StartSpotlightRotation();
         }
 
@@ -521,6 +579,13 @@ namespace PrismStore
         private async void MainPage_Loaded(object sender, RoutedEventArgs e)
         {
             DisableSystemBackButton();
+            if (HolidayThemesToggle != null)
+            {
+                _isLoadingSettings = true;
+                HolidayThemesToggle.IsOn = PrismStore.Controls.HolidayFooterArt.IsHolidayThemesEnabled;
+                _isLoadingSettings = false;
+            }
+            HolidayArt?.RefreshHolidayTheme();
             _uiSettings.ColorValuesChanged += UiSettings_ColorValuesChanged;
             LoadDeviceSpecifications();
             bool expired = await AuthService.LogoutIfExpired();
@@ -535,30 +600,125 @@ namespace PrismStore
 
             if (PrismStoreService.PrismStore.Count == 0 && PrismStoreService.NeonStore.Count == 0)
             {
-                LoadingRing.Visibility = Visibility.Visible;
-                LoadingRing.IsActive = true;
+                await LoadCatalogAsync();
+            }
+            else
+            {
+                _tileAnimationIndex = 0;
 
+                TopAppsGridView.ItemsSource = PrismStoreService.TopApps.Take(5).ToList();
+                PrismAppsGridView.ItemsSource = PrismStoreService.PrismStore.Take(5).ToList();
+                NeonAppsGridView.ItemsSource = PrismStoreService.NeonStore.Take(5).ToList();
+
+                InitializeFilterSubmenus();
+                ApplyFilterAndSort();
+                AllAppsGridView.ItemsSource = _allMergedApps;
+
+                SetupSpotlight();
+                await ScanForAppUpdatesAsync();
+            }
+
+            if (_openSettingsOnLoad)
+            {
+                _openSettingsOnLoad = false;
+                foreach (ListBoxItem item in NavListBox.Items)
+                {
+                    if (string.Equals(item.Tag?.ToString(), "Settings", StringComparison.OrdinalIgnoreCase))
+                    {
+                        NavListBox.SelectedItem = item;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                AnimateViewTransition(HomeScrollViewer);
+            }
+
+            await RegisterSilentLoginBackgroundTaskAsync();
+        }
+
+        private async Task LoadCatalogAsync()
+        {
+            if (!HasInternetConnection())
+            {
+                Frame.Navigate(typeof(ErrorPage), new ErrorPageArgs
+                {
+                    Kind = ErrorStateKind.NoInternet,
+                    ErrorCode = "0x80072EE7"
+                });
+                Frame.BackStack.Clear();
+                return;
+            }
+
+            LoadingRing.Visibility = Visibility.Visible;
+            LoadingRing.IsActive = true;
+
+            try
+            {
                 await PrismStoreService.LoadAsync();
 
+                // Catch cases where LoadAsync swallowed an exception and returned empty lists
+                if (PrismStoreService.PrismStore.Count == 0 && PrismStoreService.NeonStore.Count == 0)
+                {
+                    Frame.Navigate(typeof(ErrorPage), new ErrorPageArgs
+                    {
+                        Kind = HasInternetConnection()
+                            ? ErrorStateKind.ServerUnavailable
+                            : ErrorStateKind.NoInternet,
+                        ErrorCode = "0x8000FFFF"
+                    });
+                    Frame.BackStack.Clear();
+                    return;
+                }
+
+                _tileAnimationIndex = 0;
+
+                TopAppsGridView.ItemsSource = null;
+                TopAppsGridView.ItemsSource = PrismStoreService.TopApps.Take(5).ToList();
+
+                PrismAppsGridView.ItemsSource = null;
+                PrismAppsGridView.ItemsSource = PrismStoreService.PrismStore.Take(5).ToList();
+
+                NeonAppsGridView.ItemsSource = null;
+                NeonAppsGridView.ItemsSource = PrismStoreService.NeonStore.Take(5).ToList();
+
+                InitializeFilterSubmenus();
+                ApplyFilterAndSort();
+                AllAppsGridView.ItemsSource = _allMergedApps;
+
+                SetupSpotlight();
+                await ScanForAppUpdatesAsync();
+            }
+            catch (Exception ex)
+            {
+                Frame.Navigate(typeof(ErrorPage), new ErrorPageArgs
+                {
+                    Kind = HasInternetConnection()
+                        ? ErrorStateKind.LoadFailed
+                        : ErrorStateKind.NoInternet,
+                    ErrorCode = $"0x{ex.HResult:X8}"
+                });
+                Frame.BackStack.Clear();
+            }
+            finally
+            {
                 LoadingRing.IsActive = false;
                 LoadingRing.Visibility = Visibility.Collapsed;
             }
+        }
 
-            _tileAnimationIndex = 0;
+        private async void PageErrorView_RetryClicked(object sender, RoutedEventArgs e)
+        {
+            await LoadCatalogAsync();
+        }
 
-            TopAppsGridView.ItemsSource = PrismStoreService.TopApps.Take(5).ToList();
-            PrismAppsGridView.ItemsSource = PrismStoreService.PrismStore.Take(5).ToList();
-            NeonAppsGridView.ItemsSource = PrismStoreService.NeonStore.Take(5).ToList();
-
-            InitializeFilterSubmenus();
-            ApplyFilterAndSort();
-            AllAppsGridView.ItemsSource = _allMergedApps;
-
-            SetupSpotlight();
-            AnimateViewTransition(HomeScrollViewer);
-
-            await ScanForAppUpdatesAsync();
-            await RegisterSilentLoginBackgroundTaskAsync();
+        private bool HasInternetConnection()
+        {
+            var profile = Windows.Networking.Connectivity.NetworkInformation.GetInternetConnectionProfile();
+            return profile != null &&
+                   profile.GetNetworkConnectivityLevel() ==
+                   Windows.Networking.Connectivity.NetworkConnectivityLevel.InternetAccess;
         }
 
         private async Task RegisterSilentLoginBackgroundTaskAsync()
@@ -704,10 +864,19 @@ namespace PrismStore
                 isLightTheme = bgColor.R > 128 && bgColor.G > 128 && bgColor.B > 128;
             }
 
-            var defaultPageBrush = Application.Current.Resources["ApplicationPageBackgroundThemeBrush"] as Brush;
-            var defaultChromeBrush = Application.Current.Resources["SystemControlBackgroundAltHighBrush"] as Brush;
-            var defaultPaneBrush = Application.Current.Resources["SystemControlBackgroundChromeMediumLowBrush"] as Brush;
-            var defaultListLowBrush = Application.Current.Resources["SystemControlBackgroundListLowBrush"] as Brush;
+            string themeKey = isLightTheme ? "Light" : "Dark";
+            var themeDict = Application.Current.Resources.ThemeDictionaries.ContainsKey(themeKey)
+                ? Application.Current.Resources.ThemeDictionaries[themeKey] as ResourceDictionary
+                : null;
+
+            Brush GetThemeBrush(string key) =>
+                (themeDict != null && themeDict.ContainsKey(key) ? themeDict[key] as Brush : null)
+                ?? Application.Current.Resources[key] as Brush;
+
+            var defaultPageBrush = GetThemeBrush("ApplicationPageBackgroundThemeBrush") as SolidColorBrush;
+            var defaultChromeBrush = GetThemeBrush("SystemControlBackgroundAltHighBrush") as SolidColorBrush;
+            var defaultPaneBrush = GetThemeBrush("SystemControlBackgroundChromeMediumLowBrush") as SolidColorBrush;
+            var defaultListLowBrush = GetThemeBrush("SystemControlBackgroundListLowBrush") as SolidColorBrush;
 
             if (string.Equals(mode, "Off", StringComparison.OrdinalIgnoreCase))
             {
@@ -716,63 +885,44 @@ namespace PrismStore
                 if (RootSplitView != null) RootSplitView.PaneBackground = defaultPaneBrush;
                 if (NavPaneGrid != null) NavPaneGrid.Background = new SolidColorBrush(Windows.UI.Colors.Transparent);
                 if (ContentHostGrid != null) ContentHostGrid.Background = new SolidColorBrush(Windows.UI.Colors.Transparent);
-                if (UploaderAuthRequiredPanel != null) UploaderAuthRequiredPanel.Background = defaultListLowBrush;
                 return;
             }
 
-            Windows.UI.Color tintColor = isLightTheme
-                ? Windows.UI.Color.FromArgb(255, 243, 243, 243)
-                : Windows.UI.Color.FromArgb(255, 32, 32, 32);
-
-            Windows.UI.Color fallbackColor = isLightTheme
-                ? Windows.UI.Color.FromArgb(255, 238, 238, 238)
-                : Windows.UI.Color.FromArgb(255, 28, 28, 28);
-
-            var mainWindowBrush = new AcrylicBrush
+            AcrylicBrush CreateMatchingAcrylic(SolidColorBrush sourceBrush, AcrylicBackgroundSource source, double opacity, Windows.UI.Color fallback)
             {
-                BackgroundSource = AcrylicBackgroundSource.HostBackdrop,
-                TintColor = tintColor,
-                TintOpacity = 0.72,
-                FallbackColor = fallbackColor
-            };
+                Windows.UI.Color color = sourceBrush != null ? sourceBrush.Color : fallback;
+                return new AcrylicBrush
+                {
+                    BackgroundSource = source,
+                    TintColor = color,
+                    TintOpacity = opacity,
+                    FallbackColor = color
+                };
+            }
 
-            var chromeBrush = new AcrylicBrush
-            {
-                BackgroundSource = AcrylicBackgroundSource.HostBackdrop,
-                TintColor = tintColor,
-                TintOpacity = 0.65,
-                FallbackColor = fallbackColor
-            };
+            Windows.UI.Color defaultFallback = isLightTheme ? Windows.UI.Colors.White : Windows.UI.Colors.Black;
 
-            var elementBrush = new AcrylicBrush
-            {
-                BackgroundSource = AcrylicBackgroundSource.Backdrop,
-                TintColor = tintColor,
-                TintOpacity = 0.60,
-                FallbackColor = fallbackColor
-            };
+            var pageAcrylic = CreateMatchingAcrylic(defaultPageBrush, AcrylicBackgroundSource.HostBackdrop, 0.80, defaultFallback);
+            var headerAcrylic = CreateMatchingAcrylic(defaultChromeBrush, AcrylicBackgroundSource.HostBackdrop, 0.72, defaultFallback);
+            var paneAcrylic = CreateMatchingAcrylic(defaultPaneBrush, AcrylicBackgroundSource.HostBackdrop, 0.72, defaultFallback);
+            var panelAcrylic = CreateMatchingAcrylic(defaultListLowBrush, AcrylicBackgroundSource.Backdrop, 0.65, defaultFallback);
 
             bool isSemi = string.Equals(mode, "Semi", StringComparison.OrdinalIgnoreCase);
 
-            // Full acrylic applies HostBackdrop to RootPageGrid; Semi keeps the solid page background
+            // Full acrylic tints RootPageGrid with ApplicationPageBackgroundThemeBrush's exact color; Semi keeps it solid
             if (RootPageGrid != null)
             {
-                RootPageGrid.Background = isSemi ? defaultPageBrush : mainWindowBrush;
+                RootPageGrid.Background = isSemi ? (Brush)defaultPageBrush : pageAcrylic;
             }
 
-            // Title bar and SplitView pane get acrylic in both Full and Semi modes
-            if (TopHeaderGrid != null) TopHeaderGrid.Background = chromeBrush;
-            if (RootSplitView != null) RootSplitView.PaneBackground = chromeBrush;
+            // Title bar and SplitView pane preserve their distinct theme shades in both Full and Semi modes
+            if (TopHeaderGrid != null) TopHeaderGrid.Background = headerAcrylic;
+            if (RootSplitView != null) RootSplitView.PaneBackground = paneAcrylic;
             if (NavPaneGrid != null) NavPaneGrid.Background = new SolidColorBrush(Windows.UI.Colors.Transparent);
 
             if (ContentHostGrid != null)
             {
                 ContentHostGrid.Background = new SolidColorBrush(Windows.UI.Colors.Transparent);
-            }
-
-            if (UploaderAuthRequiredPanel != null)
-            {
-                UploaderAuthRequiredPanel.Background = elementBrush;
             }
         }
 
@@ -1049,7 +1199,7 @@ namespace PrismStore
                 if (installed)
                 {
                     PackageLookupService.InvalidateCache();
-                    ToastService.Show("App installed", item.Title ?? file.Name, item.ImagePath);
+                    ShowToastIfEnabled("App installed", item.Title ?? file.Name, item.ImagePath);
                     await ShowDialogAsync("Installation Complete", $"\"{item.Title ?? file.Name}\" was installed successfully.");
                 }
                 else if (deployHr == unchecked((int)0x800B0109) || deployHr == unchecked((int)0x800B010A))
@@ -1184,7 +1334,7 @@ namespace PrismStore
                 if (installed)
                 {
                     PackageLookupService.InvalidateCache();
-                    ToastService.Show(
+                    ShowToastIfEnabled(
                         isForceUpdate ? "App updated successfully" : "App installed successfully",
                         item.Title ?? file.Name,
                         item.ImagePath);
@@ -1343,14 +1493,14 @@ namespace PrismStore
                         currentItem.StatusText = "Updated successfully";
                         if (totalProcessed == 1 && _updateQueue.Count == 0)
                         {
-                            ToastService.Show("App updated successfully", currentItem.Title, currentItem.ImagePath);
+                            ShowToastIfEnabled("App updated successfully", currentItem.Title, currentItem.ImagePath);
                         }
                     }
                 }
 
                 if (totalProcessed > 1)
                 {
-                    ToastService.Show("Batch update complete", $"{completedCount} of {totalProcessed} app(s) updated.");
+                    ShowToastIfEnabled("Batch update complete", $"{completedCount} of {totalProcessed} app(s) updated.");
                 }
             }
             finally
@@ -1971,12 +2121,17 @@ namespace PrismStore
                 UpdateStatusText.Text = "Checking for updates...";
                 await Task.Delay(600);
 
-                var result = await AutoUpdateService.CheckAsync(showPromptIfAvailable: true);
+                var result = await AutoUpdateService.CheckAsync(showPromptIfAvailable: false);
 
                 switch (result)
                 {
                     case UpdateResult.Available:
                         UpdateStatusText.Text = "Update package available!";
+                        Frame.Navigate(typeof(UpdateAvailablePage), new UpdateAvailablePageArgs
+                        {
+                            LatestVersion = AutoUpdateService.LatestVersion,
+                            DownloadUrl = AutoUpdateService.DownloadUrl
+                        });
                         break;
                     case UpdateResult.UpToDate:
                         UpdateStatusText.Text = "You're running the latest version.";
@@ -1997,6 +2152,13 @@ namespace PrismStore
                 UpdateProgressRing.Visibility = Visibility.Collapsed;
                 CheckUpdatesButton.IsEnabled = true;
             }
+        }
+        private void HolidayThemesToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (_isLoadingSettings || HolidayThemesToggle == null) return;
+
+            PrismStore.Controls.HolidayFooterArt.IsHolidayThemesEnabled = HolidayThemesToggle.IsOn;
+            HolidayArt?.RefreshHolidayTheme();
         }
 
         private async void Discord_Click(object sender, RoutedEventArgs e)
@@ -2020,6 +2182,7 @@ namespace PrismStore
 
             try
             {
+                PageErrorView?.Hide();
                 bool expired = await AuthService.LogoutIfExpired();
                 UpdateAccountUI();
                 if (AuthService.IsLoggedIn && !expired)
@@ -2049,6 +2212,15 @@ namespace PrismStore
                 SetupSpotlight();
 
                 await ScanForAppUpdatesAsync();
+            }
+            catch (System.Net.Http.HttpRequestException)
+            {
+                PageErrorView?.ShowPreset(ErrorStateKind.NoInternet);
+            }
+            catch (Exception ex)
+            {
+                string hexCode = $"0x{ex.HResult:X8}";
+                PageErrorView?.ShowPreset(ErrorStateKind.LoadFailed, errorCode: hexCode);
             }
             finally
             {

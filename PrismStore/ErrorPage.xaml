@@ -1,0 +1,71 @@
+﻿<Page
+    x:Class="PrismStore.ErrorPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PrismStore.Controls"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid x:Name="RootPageGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Custom Extended Title Bar -->
+        <Grid x:Name="TopBarGrid"
+              Grid.Row="0"
+              Background="{ThemeResource SystemControlBackgroundAltHighBrush}"
+              Padding="16,0,138,0">
+            <Grid x:Name="AppTitleBarDragRegion"
+                  Background="Transparent">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="ms-appx:///Assets/PrismStore.png"
+                           Width="32"
+                           Height="32"
+                           VerticalAlignment="Center" />
+                    <TextBlock Text="PrismStore"
+                               Style="{StaticResource TitleTextBlockStyle}"
+                               FontSize="16"
+                               VerticalAlignment="Center"
+                               Margin="12,0,0,0" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Bottom-Right Clipped Watermark Logo -->
+        <Grid Grid.Row="1"
+              HorizontalAlignment="Right"
+              VerticalAlignment="Bottom"
+              Width="320"
+              Height="320"
+              IsHitTestVisible="False">
+            <Grid.Clip>
+                <RectangleGeometry Rect="0,0,320,320" />
+            </Grid.Clip>
+
+            <!-- Oversized Watermark Logo pushed down and right -->
+            <Image Source="ms-appx:///Assets/PrismStore.png"
+                   Width="440"
+                   Height="440"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Bottom"
+                   Margin="0,0,-120,-120"
+                   Opacity="0.20"
+                   Stretch="Uniform"
+                   IsHitTestVisible="False" />
+        </Grid>
+
+        <!-- Centered Scaled-Up Error View -->
+        <controls:ErrorStateView x:Name="FullErrorView"
+                                 Grid.Row="1"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Stretch"
+                                 RetryClicked="FullErrorView_RetryClicked" />
+        <controls:HolidayFooterArt x:Name="HolidayArt"
+                           Grid.Row="1"
+                           VerticalAlignment="Bottom"
+                           HorizontalAlignment="Stretch"
+                           Canvas.ZIndex="-1"
+                           IsHitTestVisible="False" />
+    </Grid>
+</Page>

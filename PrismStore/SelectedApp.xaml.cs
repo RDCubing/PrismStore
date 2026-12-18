@@ -101,6 +101,15 @@ namespace PrismStore
             return result == ContentDialogResult.Primary;
         }
 
+        private void ShowToastIfEnabled(string title, string message, string imagePath = null)
+        {
+            bool toast = (bool?)ApplicationData.Current.LocalSettings.Values["Toast"] ?? true;
+            if (toast)
+            {
+                ToastService.Show(title, message, imagePath);
+            }
+        }
+
         // ==========================================
         // FLUENT ACRYLIC & EXTENDED TITLEBAR
         // ==========================================
@@ -202,8 +211,17 @@ namespace PrismStore
                 isLightTheme = bgColor.R > 128 && bgColor.G > 128 && bgColor.B > 128;
             }
 
-            var defaultPageBrush = Application.Current.Resources["ApplicationPageBackgroundThemeBrush"] as Brush;
-            var defaultChromeBrush = Application.Current.Resources["SystemControlBackgroundAltHighBrush"] as Brush;
+            string themeKey = isLightTheme ? "Light" : "Dark";
+            var themeDict = Application.Current.Resources.ThemeDictionaries.ContainsKey(themeKey)
+                ? Application.Current.Resources.ThemeDictionaries[themeKey] as ResourceDictionary
+                : null;
+
+            Brush GetThemeBrush(string key) =>
+                (themeDict != null && themeDict.ContainsKey(key) ? themeDict[key] as Brush : null)
+                ?? Application.Current.Resources[key] as Brush;
+
+            var defaultPageBrush = GetThemeBrush("ApplicationPageBackgroundThemeBrush") as SolidColorBrush;
+            var defaultChromeBrush = GetThemeBrush("SystemControlBackgroundAltHighBrush") as SolidColorBrush;
 
             if (string.Equals(mode, "Off", StringComparison.OrdinalIgnoreCase))
             {
@@ -212,43 +230,33 @@ namespace PrismStore
                 return;
             }
 
-            Windows.UI.Color tintColor = isLightTheme
-                ? Windows.UI.Color.FromArgb(255, 243, 243, 243)
-                : Windows.UI.Color.FromArgb(255, 32, 32, 32);
+            Windows.UI.Color defaultFallback = isLightTheme ? Windows.UI.Colors.White : Windows.UI.Colors.Black;
+            Windows.UI.Color pageColor = defaultPageBrush != null ? defaultPageBrush.Color : defaultFallback;
+            Windows.UI.Color headerColor = defaultChromeBrush != null ? defaultChromeBrush.Color : defaultFallback;
 
-            Windows.UI.Color fallbackColor = isLightTheme
-                ? Windows.UI.Color.FromArgb(255, 238, 238, 238)
-                : Windows.UI.Color.FromArgb(255, 28, 28, 28);
-
-            var mainWindowBrush = new AcrylicBrush
+            var pageAcrylic = new AcrylicBrush
             {
                 BackgroundSource = AcrylicBackgroundSource.HostBackdrop,
-                TintColor = tintColor,
-                TintOpacity = 0.72,
-                FallbackColor = fallbackColor
+                TintColor = pageColor,
+                TintOpacity = 0.80,
+                FallbackColor = pageColor
             };
 
-            var chromeBrush = new AcrylicBrush
+            var headerAcrylic = new AcrylicBrush
             {
                 BackgroundSource = AcrylicBackgroundSource.HostBackdrop,
-                TintColor = tintColor,
-                TintOpacity = 0.65,
-                FallbackColor = fallbackColor
+                TintColor = headerColor,
+                TintOpacity = 0.72,
+                FallbackColor = headerColor
             };
 
             bool isSemi = string.Equals(mode, "Semi", StringComparison.OrdinalIgnoreCase);
 
-            // Full acrylic applies HostBackdrop to RootPageGrid; Semi keeps the solid page background
             if (RootPageGrid != null)
-            {
-                RootPageGrid.Background = isSemi ? defaultPageBrush : mainWindowBrush;
-            }
+                RootPageGrid.Background = isSemi ? (Brush)defaultPageBrush : pageAcrylic;
 
-            // TopBarGrid gets acrylic in both Full and Semi modes
             if (TopBarGrid != null)
-            {
-                TopBarGrid.Background = chromeBrush;
-            }
+                TopBarGrid.Background = headerAcrylic;
         }
 
         private void NavManager_BackRequested(object sender, BackRequestedEventArgs e)
@@ -606,7 +614,7 @@ namespace PrismStore
 
             if (removed)
             {
-                ToastService.Show("App uninstalled", _currentApp.Title, _currentApp.ImagePath);
+                ShowToastIfEnabled("App uninstalled", _currentApp.Title, _currentApp.ImagePath);
                 await RefreshInstallStateAsync();
             }
             else
@@ -660,7 +668,7 @@ namespace PrismStore
                 // 1. Download the package first
                 if (!alreadyDownloaded)
                 {
-                    ToastService.Show(isForceUpdate ? "Downloading update" : "Download started", _currentApp.Title, _currentApp.ImagePath);
+                    ShowToastIfEnabled(isForceUpdate ? "Downloading update" : "Download started", _currentApp.Title, _currentApp.ImagePath);
                     DownloadStatusText.Text = "Preparing download...";
 
                     file = await packagesFolder.CreateFileAsync(
@@ -669,7 +677,7 @@ namespace PrismStore
 
                     await DownloadFileAsync(uri, file);
 
-                    ToastService.Show("Download complete", _currentApp.Title, _currentApp.ImagePath);
+                    ShowToastIfEnabled("Download complete", _currentApp.Title, _currentApp.ImagePath);
                 }
 
                 DownloadHistoryService.Instance.Add(new DownloadItem
@@ -697,7 +705,7 @@ namespace PrismStore
                 if (installed)
                 {
                     PackageLookupService.InvalidateCache();
-                    ToastService.Show(
+                    ShowToastIfEnabled(
                         isForceUpdate ? "App updated successfully" : "App installed successfully",
                         _currentApp.Title,
                         _currentApp.ImagePath);
@@ -741,7 +749,7 @@ namespace PrismStore
                 if (file == null)
                     return;
 
-                ToastService.Show("Download started", _currentApp.Title, _currentApp.ImagePath);
+                ShowToastIfEnabled("Download started", _currentApp.Title, _currentApp.ImagePath);
 
                 DownloadProgressRing.Visibility = Visibility.Visible;
                 DownloadProgressRing.IsActive = true;
@@ -751,7 +759,7 @@ namespace PrismStore
 
                 await DownloadFileAsync(uri, file);
 
-                ToastService.Show("Download complete", _currentApp.Title, _currentApp.ImagePath);
+                ShowToastIfEnabled("Download complete", _currentApp.Title, _currentApp.ImagePath);
 
                 bool openFile = await ShowConfirmDialogAsync(
                     "Download Complete",
@@ -766,7 +774,7 @@ namespace PrismStore
             }
             catch (Exception ex)
             {
-                ToastService.Show("Download Failed", ex.Message);
+                ShowToastIfEnabled("Download Failed", ex.Message);
                 await ShowDialogAsync("Error", ex.Message);
             }
             finally

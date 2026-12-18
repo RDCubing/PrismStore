@@ -1,19 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using Windows.ApplicationModel;
+using Windows.Foundation.Metadata;
 using Windows.Storage;
 using Windows.Storage.Pickers;
 using Windows.System;
-using Windows.UI.Popups;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
 using Windows.Web.Http;
 using Newtonsoft.Json;
 using PrismStore.Models;
-using Windows.Foundation.Metadata;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
 
 namespace PrismStore.Services
 {
@@ -28,6 +26,10 @@ namespace PrismStore.Services
     {
         private const string UpdateJsonUrl = "https://raw.githubusercontent.com/RDCubing/geekhubapi/main/updateprism.json";
 
+        public static string LatestVersion { get; private set; }
+        public static string DownloadUrl { get; private set; }
+        public static UpdateInfo LatestUpdate { get; private set; }
+
         public static async Task<UpdateResult> CheckAsync(bool showPromptIfAvailable = true)
         {
             try
@@ -40,28 +42,83 @@ namespace PrismStore.Services
                     UpdateInfo update = JsonConvert.DeserializeObject<UpdateInfo>(json);
 
                     if (update == null || string.IsNullOrWhiteSpace(update.Version))
+                    {
+                        LatestVersion = null;
+                        DownloadUrl = null;
                         return UpdateResult.Failed;
+                    }
 
                     Version currentVersion = GetAppVersion();
                     Version latestVersion = new Version(update.Version);
 
                     if (latestVersion > currentVersion)
                     {
-                        if (showPromptIfAvailable)
+                        LatestVersion = update.Version;
+                        DownloadUrl = update.DownloadUrl;
+                        LatestUpdate = update;
+
+                        if (showPromptIfAvailable && Window.Current?.Content is Frame rootFrame)
                         {
-                            await ShowUpdateDialogAsync(update);
+                            rootFrame.Navigate(typeof(UpdateAvailablePage), new UpdateAvailablePageArgs
+                            {
+                                LatestVersion = LatestVersion,
+                                DownloadUrl = DownloadUrl,
+                                UpdateInfo = LatestUpdate
+                            });
                         }
+
                         return UpdateResult.Available;
                     }
 
+                    LatestVersion = null;
+                    DownloadUrl = null;
+                    LatestUpdate = null;
                     return UpdateResult.UpToDate;
                 }
             }
             catch (Exception ex)
             {
                 Debug.WriteLine("[UPDATE ERROR] " + ex.Message);
+                LatestVersion = null;
+                DownloadUrl = null;
                 return UpdateResult.Failed;
             }
+        }
+
+        public static async Task ShowChangelogDialogAsync(UpdateInfo update)
+        {
+            if (update == null || Window.Current?.Content == null)
+                return;
+
+            string message = !string.IsNullOrWhiteSpace(update.Message)
+                ? $"{update.Message}\n\nVersion: {update.Version}"
+                : $"Version: {update.Version}";
+
+            if (!string.IsNullOrWhiteSpace(update.Changelog))
+            {
+                message += $"\n\nWhat's New:\n{update.Changelog}";
+            }
+
+            var dialog = new ContentDialog
+            {
+                Title = update.Name ?? "What's New",
+                Content = new ScrollViewer
+                {
+                    MaxHeight = 360,
+                    Content = new TextBlock
+                    {
+                        Text = message,
+                        TextWrapping = TextWrapping.Wrap
+                    }
+                }
+            };
+
+            if (ApiInformation.IsPropertyPresent("Windows.UI.Xaml.Controls.ContentDialog", "CloseButtonText"))
+                dialog.CloseButtonText = "Close";
+            else
+                dialog.SecondaryButtonText = "Close";
+
+            await dialog.ShowAsync();
         }
 
         private static Version GetAppVersion()
@@ -105,7 +162,7 @@ namespace PrismStore.Services
             }
         }
 
-        private static async Task DownloadAndInstallUpdateAsync(UpdateInfo update)
+        public static async Task DownloadAndInstallUpdateAsync(UpdateInfo update)
         {
             if (string.IsNullOrWhiteSpace(update.DownloadUrl))
                 return;
@@ -113,84 +170,29 @@ namespace PrismStore.Services
             try
             {
                 Uri uri = new Uri(update.DownloadUrl);
-
-                FileSavePicker picker = new FileSavePicker();
-                picker.SuggestedStartLocation = PickerLocationId.Downloads;
-
-                string fileName = Path.GetFileName(uri.LocalPath);
-                if (string.IsNullOrEmpty(fileName))
-                    fileName = $"{update.Name}_{update.Version}.appx";
-
-                picker.SuggestedFileName = fileName;
-
-                string extension = Path.GetExtension(uri.AbsolutePath);
-                if (string.IsNullOrEmpty(extension))
-                    extension = ".appx";
-
-                picker.FileTypeChoices.Add("Package", new List<string> { extension });
+                FileSavePicker picker = new FileSavePicker
+                {
+                    SuggestedStartLocation = PickerLocationId.Downloads
+                };
+                string ext = Path.GetExtension(uri.LocalPath);
+                if (string.IsNullOrWhiteSpace(ext)) ext = ".appx";
+                picker.FileTypeChoices.Add("App Package", new[] { ext });
+                picker.SuggestedFileName = Path.GetFileNameWithoutExtension(uri.LocalPath);
 
                 StorageFile file = await picker.PickSaveFileAsync();
-                if (file == null)
-                    return;
-
-                ToastService.Show("Download started", update.Name ?? "PrismStore Update", "ms-appx:///Assets/PrismStore.png");
-
-                using (HttpClient client = new HttpClient())
+                if (file != null)
                 {
-                    var buffer = await client.GetBufferAsync(uri);
-                    await FileIO.WriteBufferAsync(file, buffer);
-                }
-
-                ToastService.Show("Download complete", update.Name ?? "PrismStore Update", "ms-appx:///Assets/PrismStore.png");
-
-                if (Window.Current?.Content != null)
-                {
-                    var installDialog = new ContentDialog
+                    using (HttpClient client = new HttpClient())
                     {
-                        Title = "Update Ready",
-                        Content = new TextBlock
-                        {
-                            Text = $"\"{file.Name}\" has downloaded successfully. Launch package installer now?",
-                            TextWrapping = TextWrapping.Wrap
-                        },
-                        PrimaryButtonText = "Install"
-                    };
-
-                    if (ApiInformation.IsPropertyPresent("Windows.UI.Xaml.Controls.ContentDialog", "CloseButtonText"))
-                        installDialog.CloseButtonText = "Later";
-                    else
-                        installDialog.SecondaryButtonText = "Later";
-
-                    var result = await installDialog.ShowAsync();
-                    if (result == ContentDialogResult.Primary)
-                    {
-                        await Launcher.LaunchFileAsync(file);
+                        var buffer = await client.GetBufferAsync(uri);
+                        await FileIO.WriteBufferAsync(file, buffer);
                     }
+                    await Launcher.LaunchFileAsync(file);
                 }
             }
             catch (Exception ex)
             {
-                ToastService.Show("Download Failed", ex.Message);
-
-                if (Window.Current?.Content != null)
-                {
-                    var errorDialog = new ContentDialog
-                    {
-                        Title = "Update Installation Error",
-                        Content = new TextBlock
-                        {
-                            Text = ex.Message,
-                            TextWrapping = TextWrapping.Wrap
-                        }
-                    };
-
-                    if (ApiInformation.IsPropertyPresent("Windows.UI.Xaml.Controls.ContentDialog", "CloseButtonText"))
-                        errorDialog.CloseButtonText = "OK";
-                    else
-                        errorDialog.PrimaryButtonText = "OK";
-
-                    await errorDialog.ShowAsync();
-                }
+                Debug.WriteLine("[UPDATE DOWNLOAD ERROR] " + ex.Message);
             }
         }
     }
