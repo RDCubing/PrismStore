@@ -11,22 +11,51 @@
     <Grid x:Name="RootPageGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="AdaptiveStates">
-                <VisualState x:Name="MobileState">
+                <!-- 0px - 499px (including 360px minimum width) -->
+                <VisualState x:Name="TinyState">
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowWidth="0" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
+                        <Setter Target="HeaderTitleText.Visibility" Value="Collapsed" />
+                        <Setter Target="MainContentPanel.Margin" Value="16,16,16,32" />
+                        <Setter Target="HeroStackPanel.Orientation" Value="Vertical" />
+                        <Setter Target="HeroDetailsPanel.Margin" Value="0,16,0,0" />
+                        <Setter Target="RatingSummaryScorePanel.Margin" Value="0,0,16,0" />
+                        <Setter Target="BarColumn.Width" Value="100" />
+                        <Setter Target="Bar5Bg.Width" Value="100" />
+                        <Setter Target="Bar4Bg.Width" Value="100" />
+                        <Setter Target="Bar3Bg.Width" Value="100" />
+                        <Setter Target="Bar2Bg.Width" Value="100" />
+                        <Setter Target="Bar1Bg.Width" Value="100" />
+                        <Setter Target="Bar5Container.Width" Value="100" />
+                        <Setter Target="Bar4Container.Width" Value="100" />
+                        <Setter Target="Bar3Container.Width" Value="100" />
+                        <Setter Target="Bar2Container.Width" Value="100" />
+                        <Setter Target="Bar1Container.Width" Value="100" />
+                    </VisualState.Setters>
+                </VisualState>
+
+                <!-- 500px - 679px -->
+                <VisualState x:Name="MobileState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="500" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="HeaderTitleText.Visibility" Value="Visible" />
                         <Setter Target="MainContentPanel.Margin" Value="16,16,16,32" />
                         <Setter Target="HeroStackPanel.Orientation" Value="Vertical" />
                         <Setter Target="HeroDetailsPanel.Margin" Value="0,16,0,0" />
                     </VisualState.Setters>
                 </VisualState>
 
+                <!-- 680px+ -->
                 <VisualState x:Name="DesktopState">
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowWidth="680" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
+                        <Setter Target="HeaderTitleText.Visibility" Value="Visible" />
                         <Setter Target="MainContentPanel.Margin" Value="32,24,32,40" />
                         <Setter Target="HeroStackPanel.Orientation" Value="Horizontal" />
                         <Setter Target="HeroDetailsPanel.Margin" Value="24,0,0,0" />
@@ -39,7 +68,6 @@
             <RowDefinition Height="48" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        
 
         <Grid x:Name="TopBarGrid"
               Background="{ThemeResource SystemControlBackgroundAltHighBrush}"
@@ -65,7 +93,7 @@
                   Background="Transparent">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="ms-appx:///Assets/PrismStore.png" Width="36" Height="36" VerticalAlignment="Center" />
-                    <TextBlock Text="Product details" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                    <TextBlock x:Name="HeaderTitleText" Text="Product details" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center" Margin="12,0,0,0" />
                 </StackPanel>
             </Grid>
 
@@ -88,16 +116,16 @@
                 <Grid x:Name="HeroSection" Margin="0,0,0,28" Opacity="0" HorizontalAlignment="Left">
                     <StackPanel x:Name="HeroStackPanel" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left">
                         <Grid Width="120"
-              Height="120"
-              Background="{ThemeResource SystemControlBackgroundAccentBrush}"
-              VerticalAlignment="Top"
-              HorizontalAlignment="Left">
+                              Height="120"
+                              Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                              VerticalAlignment="Top"
+                              HorizontalAlignment="Left">
                             <Image Source="{Binding ImagePath}" Stretch="UniformToFill" />
                         </Grid>
 
                         <StackPanel x:Name="HeroDetailsPanel" Margin="24,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
                             <TextBlock Text="{Binding Title}" Style="{StaticResource HeaderTextBlockStyle}" FontSize="28" TextTrimming="CharacterEllipsis" />
-                            <TextBlock Text="{Binding Subtitle}" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}" Margin="0,3,0,0" />
+                            <TextBlock Text="{Binding Subtitle}" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}" Margin="0,3,0,0" TextWrapping="Wrap" />
                             <TextBlock Text="{Binding Publisher}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" Margin="0,3,0,0" />
 
                             <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
@@ -131,16 +159,16 @@
                 <!-- SECTION 2: DESCRIPTION & SCREENSHOT -->
                 <StackPanel x:Name="DetailsSection" HorizontalAlignment="Left" Margin="0,0,0,28" Opacity="0">
                     <TextBlock Text="Description" Style="{StaticResource TitleTextBlockStyle}" FontSize="20" Margin="0,0,0,10" />
-                    <TextBlock Text="{Binding Description}" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}" Margin="0,0,0,18" MaxWidth="720" HorizontalAlignment="Left" />
+                    <TextBlock Text="{Binding Description}" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}" Margin="0,0,0,18" MaxWidth="720" HorizontalAlignment="Left" TextWrapping="Wrap" />
 
                     <Image Source="{Binding DetailImagePath}" Stretch="Uniform" MaxHeight="440" HorizontalAlignment="Left" />
                 </StackPanel>
 
                 <!-- SECTION 3: ADDITIONAL INFORMATION (UNDER DETAILS, NO BACKGROUND/BORDER) -->
-                <StackPanel x:Name="MetadataSection" Margin="0,0,0,28" HorizontalAlignment="Left" Opacity="0">
+                <StackPanel x:Name="MetadataSection" Margin="0,0,0,28" HorizontalAlignment="Stretch" Opacity="0">
                     <TextBlock Text="Additional information" Style="{StaticResource TitleTextBlockStyle}" FontSize="20" Margin="0,0,0,14" />
 
-                    <Grid MaxWidth="480" MinWidth="360" HorizontalAlignment="Left">
+                    <Grid MaxWidth="480" HorizontalAlignment="Stretch">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
@@ -152,16 +180,16 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Supported Platform" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,0,32,10" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Supported Platform" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,0,20,10" />
                         <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Framework}" Style="{StaticResource BodyTextBlockStyle}" HorizontalAlignment="Right" Margin="0,0,0,10" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Version" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,0,32,10" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Version" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,0,20,10" />
                         <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Version}" Style="{StaticResource BodyTextBlockStyle}" HorizontalAlignment="Right" Margin="0,0,0,10" />
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Category" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,0,32,10" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Category" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,0,20,10" />
                         <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Category}" Style="{StaticResource BodyTextBlockStyle}" HorizontalAlignment="Right" Margin="0,0,0,10" />
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Publisher" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,0,32,0" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Publisher" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,0,20,0" />
                         <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Publisher}" Style="{StaticResource BodyTextBlockStyle}" HorizontalAlignment="Right" />
                     </Grid>
                 </StackPanel>
@@ -180,7 +208,7 @@
                         </Grid.ColumnDefinitions>
 
                         <!-- Left: Big Rating Score + Overall Stars -->
-                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,28,0">
+                        <StackPanel x:Name="RatingSummaryScorePanel" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,28,0">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
                                 <TextBlock x:Name="AverageRatingText" Text="0.0" FontSize="44" FontWeight="Light" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" LineHeight="44" />
                                 <TextBlock Text="/ 5" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="4,0,0,6" VerticalAlignment="Bottom" />
@@ -208,41 +236,41 @@
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="52" />
-                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition x:Name="BarColumn" Width="140" />
                                 <ColumnDefinition Width="32" />
                             </Grid.ColumnDefinitions>
 
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="5 stars" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center" Margin="0,2" />
-                            <Grid Grid.Row="0" Grid.Column="1" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" Width="140">
-                                <Rectangle Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Height="8" Width="140" HorizontalAlignment="Left" />
+                            <Grid x:Name="Bar5Container" Grid.Row="0" Grid.Column="1" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" Width="140">
+                                <Rectangle x:Name="Bar5Bg" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Height="8" Width="140" HorizontalAlignment="Left" />
                                 <Rectangle x:Name="Bar5" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Height="8" Width="0" HorizontalAlignment="Left" />
                             </Grid>
                             <TextBlock Grid.Row="0" Grid.Column="2" x:Name="Count5Text" Text="0" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
 
                             <TextBlock Grid.Row="1" Grid.Column="0" Text="4 stars" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center" Margin="0,2" />
-                            <Grid Grid.Row="1" Grid.Column="1" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" Width="140">
-                                <Rectangle Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Height="8" Width="140" HorizontalAlignment="Left" />
+                            <Grid x:Name="Bar4Container" Grid.Row="1" Grid.Column="1" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" Width="140">
+                                <Rectangle x:Name="Bar4Bg" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Height="8" Width="140" HorizontalAlignment="Left" />
                                 <Rectangle x:Name="Bar4" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Height="8" Width="0" HorizontalAlignment="Left" />
                             </Grid>
                             <TextBlock Grid.Row="1" Grid.Column="2" x:Name="Count4Text" Text="0" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
 
                             <TextBlock Grid.Row="2" Grid.Column="0" Text="3 stars" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center" Margin="0,2" />
-                            <Grid Grid.Row="2" Grid.Column="1" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" Width="140">
-                                <Rectangle Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Height="8" Width="140" HorizontalAlignment="Left" />
+                            <Grid x:Name="Bar3Container" Grid.Row="2" Grid.Column="1" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" Width="140">
+                                <Rectangle x:Name="Bar3Bg" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Height="8" Width="140" HorizontalAlignment="Left" />
                                 <Rectangle x:Name="Bar3" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Height="8" Width="0" HorizontalAlignment="Left" />
                             </Grid>
                             <TextBlock Grid.Row="2" Grid.Column="2" x:Name="Count3Text" Text="0" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
 
                             <TextBlock Grid.Row="3" Grid.Column="0" Text="2 stars" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center" Margin="0,2" />
-                            <Grid Grid.Row="3" Grid.Column="1" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" Width="140">
-                                <Rectangle Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Height="8" Width="140" HorizontalAlignment="Left" />
+                            <Grid x:Name="Bar2Container" Grid.Row="3" Grid.Column="1" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" Width="140">
+                                <Rectangle x:Name="Bar2Bg" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Height="8" Width="140" HorizontalAlignment="Left" />
                                 <Rectangle x:Name="Bar2" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Height="8" Width="0" HorizontalAlignment="Left" />
                             </Grid>
                             <TextBlock Grid.Row="3" Grid.Column="2" x:Name="Count2Text" Text="0" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
 
                             <TextBlock Grid.Row="4" Grid.Column="0" Text="1 star" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center" Margin="0,2" />
-                            <Grid Grid.Row="4" Grid.Column="1" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" Width="140">
-                                <Rectangle Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Height="8" Width="140" HorizontalAlignment="Left" />
+                            <Grid x:Name="Bar1Container" Grid.Row="4" Grid.Column="1" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" Width="140">
+                                <Rectangle x:Name="Bar1Bg" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Height="8" Width="140" HorizontalAlignment="Left" />
                                 <Rectangle x:Name="Bar1" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" Height="8" Width="0" HorizontalAlignment="Left" />
                             </Grid>
                             <TextBlock Grid.Row="4" Grid.Column="2" x:Name="Count1Text" Text="0" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
@@ -274,19 +302,19 @@
                     <!-- Sign In Required Notice (Borderless, Transparent) -->
                     <StackPanel x:Name="SignInToReviewPanel" Margin="0,0,0,24" MaxWidth="560" HorizontalAlignment="Stretch" Visibility="Collapsed">
                         <TextBlock Text="Sign in to write a review" Style="{StaticResource SubtitleTextBlockStyle}" />
-                        <TextBlock Text="You must be logged into your PrismStore account to post ratings and feedback." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,2,0,0" />
+                        <TextBlock Text="You must be logged into your PrismStore account to post ratings and feedback." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
                     </StackPanel>
 
                     <!-- Reviews ListView (Borderless, Transparent Items) -->
                     <ListView x:Name="ReviewsGrid"
-          SelectionMode="None"
-          IsItemClickEnabled="True"
-          ItemClick="ReviewsGrid_ItemClick"
-          MaxWidth="560"
-          Padding="0"
-          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-          ScrollViewer.VerticalScrollBarVisibility="Disabled"
-          ScrollViewer.VerticalScrollMode="Disabled">
+                              SelectionMode="None"
+                              IsItemClickEnabled="True"
+                              ItemClick="ReviewsGrid_ItemClick"
+                              MaxWidth="560"
+                              Padding="0"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                              ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                              ScrollViewer.VerticalScrollMode="Disabled">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
                                 <Setter Property="Margin" Value="0,0,0,8" />
@@ -311,17 +339,17 @@
 
                                         <!-- Avatar Tile with Segoe MDL2 Icon Font Fallback -->
                                         <Grid Grid.Column="0"
-                          Width="40"
-                          Height="40"
-                          Background="{ThemeResource SystemControlBackgroundAccentBrush}"
-                          VerticalAlignment="Center"
-                          Margin="0,0,12,0">
+                                              Width="40"
+                                              Height="40"
+                                              Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                                              VerticalAlignment="Center"
+                                              Margin="0,0,12,0">
                                             <FontIcon Glyph="&#xE77B;"
-                                  FontFamily="Segoe MDL2 Assets"
-                                  FontSize="18"
-                                  Foreground="White"
-                                  HorizontalAlignment="Center"
-                                  VerticalAlignment="Center" />
+                                                      FontFamily="Segoe MDL2 Assets"
+                                                      FontSize="18"
+                                                      Foreground="White"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
                                             <Image Stretch="UniformToFill" Width="40" Height="40">
                                                 <Image.Source>
                                                     <BitmapImage UriSource="{Binding avatar}" />
@@ -333,7 +361,7 @@
                                             <TextBlock Text="{Binding username}" Style="{StaticResource BodyTextBlockStyle}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                                             <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
                                                 <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" FontWeight="SemiBold">
-                                <Run Text="★ " /><Run Text="{Binding rating}" />
+                                                    <Run Text="★ " /><Run Text="{Binding rating}" />
                                                 </TextBlock>
                                                 <TextBlock Text=" • " Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="4,0" />
                                                 <TextBlock Text="{Binding updatedAt}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
@@ -358,11 +386,12 @@
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>
+
         <controls:HolidayFooterArt x:Name="HolidayArt"
-                           Grid.Row="1"
-                           VerticalAlignment="Bottom"
-                           HorizontalAlignment="Stretch"
-                           Canvas.ZIndex="-1"
-                           IsHitTestVisible="False" />
+                                   Grid.Row="1"
+                                   VerticalAlignment="Bottom"
+                                   HorizontalAlignment="Stretch"
+                                   Canvas.ZIndex="-1"
+                                   IsHitTestVisible="False" />
     </Grid>
 </Page>

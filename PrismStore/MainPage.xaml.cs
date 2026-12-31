@@ -798,9 +798,17 @@ namespace PrismStore
         {
             bool isAcrylicSupported = ApiInformation.IsTypePresent("Windows.UI.Xaml.Media.AcrylicBrush");
 
+            // Always keep PersonalizationSection visible so Holiday themes, Auto-update,
+            // Toast notifications, and Welcome Setup remain accessible on 1607 and earlier.
             if (PersonalizationSection != null)
             {
-                PersonalizationSection.Visibility = isAcrylicSupported ? Visibility.Visible : Visibility.Collapsed;
+                PersonalizationSection.Visibility = Visibility.Visible;
+            }
+
+            // Only hide the Transparency effects (Acrylic) ComboBox when AcrylicBrush is unavailable.
+            if (AcrylicModeComboBox != null)
+            {
+                AcrylicModeComboBox.Visibility = isAcrylicSupported ? Visibility.Visible : Visibility.Collapsed;
             }
 
             if (!isAcrylicSupported)

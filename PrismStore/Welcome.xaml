@@ -17,7 +17,8 @@
                         <AdaptiveTrigger MinWindowHeight="0" MinWindowWidth="0" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
-                        <Setter Target="ContentGrid.Margin" Value="24,16,24,24" />
+                        <Setter Target="HeaderTitleText.Visibility" Value="Collapsed" />
+                        <Setter Target="ContentGrid.Margin" Value="16,12,16,20" />
                         <Setter Target="VisualStageGrid.Visibility" Value="Collapsed" />
 
                         <Setter Target="TextStageGrid.(Grid.Row)" Value="0" />
@@ -30,12 +31,18 @@
                         <Setter Target="RightTextPanel.HorizontalAlignment" Value="Center" />
                         <Setter Target="StepDotsPanel.HorizontalAlignment" Value="Center" />
                         <Setter Target="SlideTitleText.TextAlignment" Value="Center" />
-                        <Setter Target="SlideTitleText.FontSize" Value="26" />
+                        <Setter Target="SlideTitleText.FontSize" Value="24" />
                         <Setter Target="SlideSubtitleText.TextAlignment" Value="Center" />
                         <Setter Target="SlideSubtitleText.FontSize" Value="14" />
-                        <Setter Target="FinalSetupOptionsPanel.HorizontalAlignment" Value="Center" />
                         <Setter Target="ActionButtonsPanel.HorizontalAlignment" Value="Center" />
-                        <Setter Target="CornerBrandDock.Margin" Value="0,0,16,14" />
+                        <Setter Target="ActionButtonsPanel.Orientation" Value="Vertical" />
+                        <Setter Target="OpenSettingsButton.Margin" Value="0,10,0,0" />
+                        <Setter Target="SkipButton.Margin" Value="0,10,0,0" />
+                        <Setter Target="CornerBrandDock.Margin" Value="0,0,14,12" />
+                        <Setter Target="CornerPrismIcon.Width" Value="28" />
+                        <Setter Target="CornerPrismIcon.Height" Value="28" />
+                        <Setter Target="CornerNeonIcon.Width" Value="28" />
+                        <Setter Target="CornerNeonIcon.Height" Value="28" />
                     </VisualState.Setters>
                 </VisualState>
 
@@ -45,7 +52,8 @@
                         <AdaptiveTrigger MinWindowWidth="0" MinWindowHeight="500" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
-                        <Setter Target="ContentGrid.Margin" Value="20,12,20,24" />
+                        <Setter Target="HeaderTitleText.Visibility" Value="Collapsed" />
+                        <Setter Target="ContentGrid.Margin" Value="16,12,16,24" />
                         <Setter Target="VisualStageGrid.Visibility" Value="Visible" />
                         <Setter Target="VisualStageGrid.(Grid.Row)" Value="0" />
                         <Setter Target="VisualStageGrid.(Grid.RowSpan)" Value="1" />
@@ -66,9 +74,15 @@
                         <Setter Target="SlideTitleText.FontSize" Value="24" />
                         <Setter Target="SlideSubtitleText.TextAlignment" Value="Center" />
                         <Setter Target="SlideSubtitleText.FontSize" Value="14" />
-                        <Setter Target="FinalSetupOptionsPanel.HorizontalAlignment" Value="Center" />
                         <Setter Target="ActionButtonsPanel.HorizontalAlignment" Value="Center" />
-                        <Setter Target="CornerBrandDock.Margin" Value="0,0,16,14" />
+                        <Setter Target="ActionButtonsPanel.Orientation" Value="Vertical" />
+                        <Setter Target="OpenSettingsButton.Margin" Value="0,10,0,0" />
+                        <Setter Target="SkipButton.Margin" Value="0,10,0,0" />
+                        <Setter Target="CornerBrandDock.Margin" Value="0,0,14,12" />
+                        <Setter Target="CornerPrismIcon.Width" Value="28" />
+                        <Setter Target="CornerPrismIcon.Height" Value="28" />
+                        <Setter Target="CornerNeonIcon.Width" Value="28" />
+                        <Setter Target="CornerNeonIcon.Height" Value="28" />
                     </VisualState.Setters>
                 </VisualState>
 
@@ -78,6 +92,7 @@
                         <AdaptiveTrigger MinWindowWidth="820" MinWindowHeight="500" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
+                        <Setter Target="HeaderTitleText.Visibility" Value="Visible" />
                         <Setter Target="ContentGrid.Margin" Value="48,24,56,36" />
                         <Setter Target="VisualStageGrid.Visibility" Value="Visible" />
                         <Setter Target="VisualStageGrid.(Grid.Row)" Value="0" />
@@ -99,9 +114,15 @@
                         <Setter Target="SlideTitleText.FontSize" Value="34" />
                         <Setter Target="SlideSubtitleText.TextAlignment" Value="Left" />
                         <Setter Target="SlideSubtitleText.FontSize" Value="16" />
-                        <Setter Target="FinalSetupOptionsPanel.HorizontalAlignment" Value="Left" />
                         <Setter Target="ActionButtonsPanel.HorizontalAlignment" Value="Left" />
+                        <Setter Target="ActionButtonsPanel.Orientation" Value="Horizontal" />
+                        <Setter Target="OpenSettingsButton.Margin" Value="12,0,0,0" />
+                        <Setter Target="SkipButton.Margin" Value="12,0,0,0" />
                         <Setter Target="CornerBrandDock.Margin" Value="0,0,28,22" />
+                        <Setter Target="CornerPrismIcon.Width" Value="36" />
+                        <Setter Target="CornerPrismIcon.Height" Value="36" />
+                        <Setter Target="CornerNeonIcon.Width" Value="36" />
+                        <Setter Target="CornerNeonIcon.Height" Value="36" />
                     </VisualState.Setters>
                 </VisualState>
             </VisualStateGroup>
@@ -136,7 +157,7 @@
                   Background="Transparent">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="ms-appx:///Assets/PrismStore.png" Width="32" Height="32" VerticalAlignment="Center" />
-                    <TextBlock Text="PrismStore Setup" Style="{StaticResource TitleTextBlockStyle}" FontSize="16" VerticalAlignment="Center" Margin="12,0,0,0" />
+                    <TextBlock x:Name="HeaderTitleText" Text="PrismStore Setup" Style="{StaticResource TitleTextBlockStyle}" FontSize="16" VerticalAlignment="Center" Margin="12,0,0,0" />
                 </StackPanel>
             </Grid>
         </Grid>
@@ -156,25 +177,25 @@
             <!-- VISUAL STAGE (LEFT ON DESKTOP, TOP MOBILE) -->
             <!-- ========================================== -->
             <Viewbox x:Name="VisualStageGrid"
-         Grid.Row="0"
-         Grid.RowSpan="2"
-         Grid.Column="0"
-         Stretch="Uniform"
-         StretchDirection="DownOnly"
-         HorizontalAlignment="Center"
-         VerticalAlignment="Center"
-         Margin="0,0,32,0">
+                     Grid.Row="0"
+                     Grid.RowSpan="2"
+                     Grid.Column="0"
+                     Stretch="Uniform"
+                     StretchDirection="DownOnly"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Margin="0,0,32,0">
                 <Grid Width="480" Height="420">
 
                     <!-- 1. Bigger Borderless PrismStore Icon (200x200, No Background) -->
                     <Grid x:Name="MainIconContainer"
-                      Width="200"
-                      Height="200"
-                      HorizontalAlignment="Center"
-                      VerticalAlignment="Center"
-                      Canvas.ZIndex="1"
-                      RenderTransformOrigin="0.5,0.5"
-                      Opacity="0">
+                          Width="200"
+                          Height="200"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Canvas.ZIndex="1"
+                          RenderTransformOrigin="0.5,0.5"
+                          Opacity="0">
                         <Grid.RenderTransform>
                             <CompositeTransform ScaleX="0.78" ScaleY="0.78" />
                         </Grid.RenderTransform>
@@ -184,12 +205,12 @@
 
                     <!-- 2. Tightly Clustered Borderless Catalog Icons (Steps 0 & 6) -->
                     <Canvas x:Name="OrbitIconsCanvas"
-                        Width="380"
-                        Height="380"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Canvas.ZIndex="2"
-                        Opacity="0">
+                            Width="380"
+                            Height="380"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Canvas.ZIndex="2"
+                            Opacity="0">
                         <Canvas.RenderTransform>
                             <CompositeTransform CenterX="190" CenterY="190" />
                         </Canvas.RenderTransform>
@@ -197,13 +218,13 @@
 
                     <!-- 3. 3D Circular Ring Carousel IN FRONT of Main Icon (Step 1) -->
                     <Canvas x:Name="Ring3DCanvas"
-                        Width="480"
-                        Height="340"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Canvas.ZIndex="3"
-                        Opacity="0"
-                        Visibility="Collapsed">
+                            Width="480"
+                            Height="340"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Canvas.ZIndex="3"
+                            Opacity="0"
+                            Visibility="Collapsed">
                         <Canvas.RenderTransform>
                             <CompositeTransform CenterX="240" CenterY="170" />
                         </Canvas.RenderTransform>
@@ -211,38 +232,38 @@
 
                     <!-- 4. Discord Account Overlay Badge (Step 2) -->
                     <Grid x:Name="DiscordOverlayContainer"
-                      Width="96"
-                      Height="96"
-                      HorizontalAlignment="Center"
-                      VerticalAlignment="Center"
-                      Margin="128,120,0,0"
-                      Canvas.ZIndex="4"
-                      RenderTransformOrigin="0.5,0.5"
-                      Opacity="0"
-                      Visibility="Collapsed">
+                          Width="96"
+                          Height="96"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Margin="128,120,0,0"
+                          Canvas.ZIndex="4"
+                          RenderTransformOrigin="0.5,0.5"
+                          Opacity="0"
+                          Visibility="Collapsed">
                         <Grid.RenderTransform>
                             <CompositeTransform ScaleX="0.5" ScaleY="0.5" />
                         </Grid.RenderTransform>
 
                         <Border Background="#5865F2"
-                            BorderBrush="{ThemeResource ApplicationPageBackgroundThemeBrush}"
-                            BorderThickness="4"
-                            Padding="18">
+                                BorderBrush="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+                                BorderThickness="4"
+                                Padding="18">
                             <Path Fill="White"
-                              Stretch="Uniform"
-                              Data="M 20.317 4.37 a 19.791 19.791 0 0 0 -4.885 -1.515 a 0.074 0.074 0 0 0 -0.079 0.037 c -0.21 0.375 -0.444 0.864 -0.608 1.25 a 18.27 18.27 0 0 0 -5.487 0 a 12.64 12.64 0 0 0 -0.617 -1.25 a 0.077 0.077 0 0 0 -0.079 -0.037 A 19.736 19.736 0 0 0 3.677 4.37 a 0.07 0.07 0 0 0 -0.032 0.027 C 0.533 9.046 -0.32 13.58 0.099 18.057 a 0.082 0.082 0 0 0 0.031 0.057 a 19.9 19.9 0 0 0 5.993 3.03 a 0.078 0.078 0 0 0 0.084 -0.028 a 14.09 14.09 0 0 0 1.226 -1.994 a 0.076 0.076 0 0 0 -0.041 -0.106 a 13.107 13.107 0 0 1 -1.872 -0.892 a 0.077 0.077 0 0 1 -0.008 -0.128 a 10.2 10.2 0 0 0 0.372 -0.292 a 0.074 0.074 0 0 1 0.077 -0.01 c 3.928 1.793 8.18 1.793 12.061 0 a 0.074 0.074 0 0 1 0.078 0.01 c 0.12 0.098 0.246 0.198 0.373 0.292 a 0.077 0.077 0 0 1 -0.006 0.127 a 12.299 12.299 0 0 1 -1.873 0.892 a 0.077 0.077 0 0 0 -0.041 0.107 c 0.36 0.698 0.772 1.362 1.225 1.993 a 0.076 0.076 0 0 0 0.084 0.028 a 19.839 19.839 0 0 0 6.002 -3.03 a 0.077 0.077 0 0 0 0.032 -0.054 c 0.5 -5.177 -0.838 -9.674 -3.549 -13.66 a 0.061 0.061 0 0 0 -0.031 -0.028 Z M 8.02 15.33 c -1.183 0 -2.157 -1.085 -2.157 -2.419 c 0 -1.333 0.956 -2.419 2.157 -2.419 c 1.21 0 2.176 1.096 2.157 2.42 c 0 1.333 -0.956 2.418 -2.157 2.418 Z m 7.975 0 c -1.183 0 -2.157 -1.085 -2.157 -2.419 c 0 -1.333 0.955 -2.419 2.157 -2.419 c 1.21 0 2.176 1.096 2.157 2.42 c 0 1.333 -0.946 2.418 -2.157 2.418 Z" />
+                                  Stretch="Uniform"
+                                  Data="M 20.317 4.37 a 19.791 19.791 0 0 0 -4.885 -1.515 a 0.074 0.074 0 0 0 -0.079 0.037 c -0.21 0.375 -0.444 0.864 -0.608 1.25 a 18.27 18.27 0 0 0 -5.487 0 a 12.64 12.64 0 0 0 -0.617 -1.25 a 0.077 0.077 0 0 0 -0.079 -0.037 A 19.736 19.736 0 0 0 3.677 4.37 a 0.07 0.07 0 0 0 -0.032 0.027 C 0.533 9.046 -0.32 13.58 0.099 18.057 a 0.082 0.082 0 0 0 0.031 0.057 a 19.9 19.9 0 0 0 5.993 3.03 a 0.078 0.078 0 0 0 0.084 -0.028 a 14.09 14.09 0 0 0 1.226 -1.994 a 0.076 0.076 0 0 0 -0.041 -0.106 a 13.107 13.107 0 0 1 -1.872 -0.892 a 0.077 0.077 0 0 1 -0.008 -0.128 a 10.2 10.2 0 0 0 0.372 -0.292 a 0.074 0.074 0 0 1 0.077 -0.01 c 3.928 1.793 8.18 1.793 12.061 0 a 0.074 0.074 0 0 1 0.078 0.01 c 0.12 0.098 0.246 0.198 0.373 0.292 a 0.077 0.077 0 0 1 -0.006 0.127 a 12.299 12.299 0 0 1 -1.873 0.892 a 0.077 0.077 0 0 0 -0.041 0.107 c 0.36 0.698 0.772 1.362 1.225 1.993 a 0.076 0.076 0 0 0 0.084 0.028 a 19.839 19.839 0 0 0 6.002 -3.03 a 0.077 0.077 0 0 0 0.032 -0.054 c 0.5 -5.177 -0.838 -9.674 -3.549 -13.66 a 0.061 0.061 0 0 0 -0.031 -0.028 Z M 8.02 15.33 c -1.183 0 -2.157 -1.085 -2.157 -2.419 c 0 -1.333 0.956 -2.419 2.157 -2.419 c 1.21 0 2.176 1.096 2.157 2.42 c 0 1.333 -0.956 2.418 -2.157 2.418 Z m 7.975 0 c -1.183 0 -2.157 -1.085 -2.157 -2.419 c 0 -1.333 0.955 -2.419 2.157 -2.419 c 1.21 0 2.176 1.096 2.157 2.42 c 0 1.333 -0.946 2.418 -2.157 2.418 Z" />
                         </Border>
                     </Grid>
 
                     <!-- 5. App Uploader Preview Mockup (Step 3) -->
                     <Grid x:Name="UploaderVisualContainer"
-                      MaxWidth="390"
-                      HorizontalAlignment="Center"
-                      VerticalAlignment="Center"
-                      Canvas.ZIndex="4"
-                      Opacity="0"
-                      Visibility="Collapsed"
-                      RenderTransformOrigin="0.5,0.5">
+                          MaxWidth="390"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Canvas.ZIndex="4"
+                          Opacity="0"
+                          Visibility="Collapsed"
+                          RenderTransformOrigin="0.5,0.5">
                         <Grid.RenderTransform>
                             <CompositeTransform />
                         </Grid.RenderTransform>
@@ -297,13 +318,13 @@
 
                     <!-- 6. Placeholder Review Cards Preview (Step 4) -->
                     <StackPanel x:Name="ReviewsVisualContainer"
-                            MaxWidth="400"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Canvas.ZIndex="4"
-                            Opacity="0"
-                            Visibility="Collapsed"
-                            RenderTransformOrigin="0.5,0.5">
+                                MaxWidth="400"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Canvas.ZIndex="4"
+                                Opacity="0"
+                                Visibility="Collapsed"
+                                RenderTransformOrigin="0.5,0.5">
                         <StackPanel.RenderTransform>
                             <CompositeTransform />
                         </StackPanel.RenderTransform>
@@ -323,9 +344,7 @@
                                         <FontIcon Glyph="&#xE77B;" FontFamily="Segoe MDL2 Assets" Foreground="White" FontSize="16" />
                                     </Grid>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="User" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}" />
-                                        </StackPanel>
+                                        <TextBlock Text="User" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}" />
                                         <TextBlock Text="★★★★★  •  2 hours ago" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" />
                                     </StackPanel>
                                 </Grid>
@@ -359,13 +378,13 @@
 
                     <!-- 7. Live Animated App Updates Preview (Step 5) -->
                     <StackPanel x:Name="UpdatesVisualContainer"
-                            MaxWidth="400"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Canvas.ZIndex="4"
-                            Opacity="0"
-                            Visibility="Collapsed"
-                            RenderTransformOrigin="0.5,0.5">
+                                MaxWidth="400"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Canvas.ZIndex="4"
+                                Opacity="0"
+                                Visibility="Collapsed"
+                                RenderTransformOrigin="0.5,0.5">
                         <StackPanel.RenderTransform>
                             <CompositeTransform />
                         </StackPanel.RenderTransform>
@@ -457,7 +476,6 @@
                                LineHeight="24"
                                Margin="0,0,0,28" />
 
-
                     <!-- Primary Action Buttons (Next / Finish) -->
                     <StackPanel x:Name="ActionButtonsPanel" Orientation="Horizontal">
                         <Button x:Name="PrimaryActionButton"
@@ -468,6 +486,7 @@
                                 FontWeight="SemiBold"
                                 Padding="28,10"
                                 MinWidth="132"
+                                HorizontalAlignment="Stretch"
                                 Click="PrimaryActionButton_Click" />
 
                         <Button x:Name="OpenSettingsButton"
@@ -475,6 +494,7 @@
                                 Margin="12,0,0,0"
                                 FontSize="15"
                                 Padding="18,10"
+                                HorizontalAlignment="Stretch"
                                 Visibility="Collapsed"
                                 Click="OpenSettingsButton_Click" />
 
@@ -483,6 +503,7 @@
                                 Margin="12,0,0,0"
                                 FontSize="15"
                                 Padding="18,10"
+                                HorizontalAlignment="Stretch"
                                 Click="SkipButton_Click" />
                     </StackPanel>
                 </StackPanel>
@@ -517,11 +538,12 @@
                    Stretch="Uniform"
                    ImageFailed="CornerNeonIcon_ImageFailed" />
         </StackPanel>
+
         <controls:HolidayFooterArt x:Name="HolidayArt"
-                           Grid.Row="1"
-                           VerticalAlignment="Bottom"
-                           HorizontalAlignment="Stretch"
-                           Canvas.ZIndex="-1"
-                           IsHitTestVisible="False" />
+                                   Grid.Row="1"
+                                   VerticalAlignment="Bottom"
+                                   HorizontalAlignment="Stretch"
+                                   Canvas.ZIndex="-1"
+                                   IsHitTestVisible="False" />
     </Grid>
 </Page>

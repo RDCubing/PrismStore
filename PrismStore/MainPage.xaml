@@ -29,15 +29,71 @@
     <Grid x:Name="RootPageGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="AdaptiveStates">
-                <VisualState x:Name="MobileState">
+                <!-- 0px - 499px (including 360px minimum width) -->
+                <VisualState x:Name="TinyState">
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowWidth="0" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
                         <Setter Target="RootSplitView.DisplayMode" Value="Overlay" />
                         <Setter Target="RootSplitView.IsPaneOpen" Value="False" />
+                        <Setter Target="HeaderTitleText.Visibility" Value="Collapsed" />
+                        <Setter Target="SpotlightHeroContainer.Height" Value="210" />
+                        <Setter Target="SpotlightInnerGrid.Padding" Value="16,16,16,14" />
+                        <Setter Target="SpotlightIconImage.Width" Value="44" />
+                        <Setter Target="SpotlightIconImage.Height" Value="44" />
+                        <Setter Target="SpotlightIconImage.Margin" Value="0,0,12,0" />
+                        <Setter Target="SpotlightTitleText.FontSize" Value="20" />
+                        <Setter Target="SpotlightSubtitleText.FontSize" Value="12" />
+                        <Setter Target="SpotlightSubtitleText.MaxLines" Value="1" />
+                        <Setter Target="SpotlightDotsPanel.HorizontalAlignment" Value="Center" />
+                        <Setter Target="HomeSectionsPanel.Padding" Value="16,0" />
+                        <Setter Target="SettingsContentPanel.Margin" Value="16,16,16,32" />
+                        <Setter Target="AppUpdatesContainer.Padding" Value="16,16,16,32" />
+                        <Setter Target="DeviceSpecLabelColumn.Width" Value="120" />
+                        <Setter Target="SignOutButton.(Grid.Row)" Value="1" />
+                        <Setter Target="SignOutButton.(Grid.Column)" Value="1" />
+                        <Setter Target="SignOutButton.HorizontalAlignment" Value="Left" />
+                        <Setter Target="SignOutButton.Margin" Value="14,10,0,0" />
+                        <Setter Target="AllAppsToolbarGrid.Margin" Value="12,12,12,8" />
+                        <Setter Target="SearchFilterBox.PlaceholderText" Value="Search..." />
+                        <Setter Target="AllAppsCountText.Visibility" Value="Collapsed" />
                     </VisualState.Setters>
                 </VisualState>
+
+                <!-- 500px - 719px (standard mobile/compact width) -->
+                <VisualState x:Name="MobileState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="500" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="RootSplitView.DisplayMode" Value="Overlay" />
+                        <Setter Target="RootSplitView.IsPaneOpen" Value="False" />
+                        <Setter Target="HeaderTitleText.Visibility" Value="Visible" />
+                        <Setter Target="SpotlightHeroContainer.Height" Value="240" />
+                        <Setter Target="SpotlightInnerGrid.Padding" Value="20,20,20,16" />
+                        <Setter Target="SpotlightIconImage.Width" Value="56" />
+                        <Setter Target="SpotlightIconImage.Height" Value="56" />
+                        <Setter Target="SpotlightIconImage.Margin" Value="0,0,16,0" />
+                        <Setter Target="SpotlightTitleText.FontSize" Value="24" />
+                        <Setter Target="SpotlightSubtitleText.FontSize" Value="14" />
+                        <Setter Target="SpotlightSubtitleText.MaxLines" Value="2" />
+                        <Setter Target="SpotlightDotsPanel.HorizontalAlignment" Value="Right" />
+                        <Setter Target="HomeSectionsPanel.Padding" Value="20,0" />
+                        <Setter Target="SettingsContentPanel.Margin" Value="32,24,32,48" />
+                        <Setter Target="AppUpdatesContainer.Padding" Value="32,24,32,40" />
+                        <Setter Target="DeviceSpecLabelColumn.Width" Value="180" />
+                        <Setter Target="SignOutButton.(Grid.Row)" Value="0" />
+                        <Setter Target="SignOutButton.(Grid.Column)" Value="2" />
+                        <Setter Target="SignOutButton.HorizontalAlignment" Value="Right" />
+                        <Setter Target="SignOutButton.Margin" Value="12,0,0,0" />
+                        <Setter Target="AllAppsToolbarGrid.Margin" Value="24,16,24,10" />
+                        <Setter Target="SearchFilterBox.PlaceholderText" Value="Search apps, publishers, or categories..." />
+                        <Setter Target="AllAppsCountText.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+
+                <!-- 720px+ (desktop) -->
                 <VisualState x:Name="DesktopState">
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowWidth="720" />
@@ -45,6 +101,27 @@
                     <VisualState.Setters>
                         <Setter Target="RootSplitView.DisplayMode" Value="CompactOverlay" />
                         <Setter Target="RootSplitView.IsPaneOpen" Value="False" />
+                        <Setter Target="HeaderTitleText.Visibility" Value="Visible" />
+                        <Setter Target="SpotlightHeroContainer.Height" Value="280" />
+                        <Setter Target="SpotlightInnerGrid.Padding" Value="28,24,28,20" />
+                        <Setter Target="SpotlightIconImage.Width" Value="64" />
+                        <Setter Target="SpotlightIconImage.Height" Value="64" />
+                        <Setter Target="SpotlightIconImage.Margin" Value="0,0,16,0" />
+                        <Setter Target="SpotlightTitleText.FontSize" Value="30" />
+                        <Setter Target="SpotlightSubtitleText.FontSize" Value="15" />
+                        <Setter Target="SpotlightSubtitleText.MaxLines" Value="2" />
+                        <Setter Target="SpotlightDotsPanel.HorizontalAlignment" Value="Right" />
+                        <Setter Target="HomeSectionsPanel.Padding" Value="20,0" />
+                        <Setter Target="SettingsContentPanel.Margin" Value="32,24,32,48" />
+                        <Setter Target="AppUpdatesContainer.Padding" Value="32,24,32,40" />
+                        <Setter Target="DeviceSpecLabelColumn.Width" Value="180" />
+                        <Setter Target="SignOutButton.(Grid.Row)" Value="0" />
+                        <Setter Target="SignOutButton.(Grid.Column)" Value="2" />
+                        <Setter Target="SignOutButton.HorizontalAlignment" Value="Right" />
+                        <Setter Target="SignOutButton.Margin" Value="12,0,0,0" />
+                        <Setter Target="AllAppsToolbarGrid.Margin" Value="24,16,24,10" />
+                        <Setter Target="SearchFilterBox.PlaceholderText" Value="Search apps, publishers, or categories..." />
+                        <Setter Target="AllAppsCountText.Visibility" Value="Visible" />
                     </VisualState.Setters>
                 </VisualState>
             </VisualStateGroup>
@@ -56,16 +133,16 @@
         </Grid.RowDefinitions>
 
         <controls:ErrorStateView x:Name="PageErrorView"
-                         Canvas.ZIndex="100"
-                         Visibility="Collapsed"
-                         HorizontalAlignment="Stretch"
-                         VerticalAlignment="Stretch"
-                         RetryClicked="PageErrorView_RetryClicked" />
+                                 Canvas.ZIndex="100"
+                                 Visibility="Collapsed"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Stretch"
+                                 RetryClicked="PageErrorView_RetryClicked" />
 
         <!-- Top Bar (Extended Into TitleBar) -->
         <Grid x:Name="TopHeaderGrid"
-      Background="{ThemeResource SystemControlBackgroundAltHighBrush}"
-      Padding="0,0,138,0">
+              Background="{ThemeResource SystemControlBackgroundAltHighBrush}"
+              Padding="0,0,138,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="48" />
                 <ColumnDefinition Width="*" />
@@ -73,19 +150,19 @@
             </Grid.ColumnDefinitions>
 
             <Button x:Name="HamburgerBtn"
-            Grid.Column="0"
-            Width="48"
-            Height="48"
-            Background="Transparent"
-            Canvas.ZIndex="1"
-            Click="HamburgerBtn_Click">
+                    Grid.Column="0"
+                    Width="48"
+                    Height="48"
+                    Background="Transparent"
+                    Canvas.ZIndex="1"
+                    Click="HamburgerBtn_Click">
                 <FontIcon Glyph="&#xE700;" FontFamily="Segoe MDL2 Assets" />
             </Button>
 
             <!-- Only this middle grid acts as the draggable title bar -->
             <Grid x:Name="AppTitleBarDragRegion"
-          Grid.Column="1"
-          Background="Transparent">
+                  Grid.Column="1"
+                  Background="Transparent">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="ms-appx:///Assets/PrismStore.png" Width="36" Height="36" VerticalAlignment="Center" />
                     <TextBlock x:Name="HeaderTitleText" Text="Store" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center" Margin="12,0,0,0" />
@@ -93,12 +170,12 @@
             </Grid>
 
             <Button x:Name="RefreshBtn"
-            Grid.Column="2"
-            Width="48"
-            Height="48"
-            Background="Transparent"
-            Canvas.ZIndex="1"
-            Click="RefreshBtn_Click">
+                    Grid.Column="2"
+                    Width="48"
+                    Height="48"
+                    Background="Transparent"
+                    Canvas.ZIndex="1"
+                    Click="RefreshBtn_Click">
                 <SymbolIcon Symbol="Refresh" />
             </Button>
         </Grid>
@@ -152,7 +229,11 @@
                             <CompositeTransform />
                         </ScrollViewer.RenderTransform>
                         <StackPanel>
-                            <Grid x:Name="SpotlightHeroContainer" Height="280" Background="{ThemeResource SystemControlBackgroundAccentBrush}" Margin="0,0,0,24" Tapped="SpotlightBanner_Tapped">
+                            <Grid x:Name="SpotlightHeroContainer"
+                                  Height="280"
+                                  Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                                  Margin="0,0,0,24"
+                                  Tapped="SpotlightBanner_Tapped">
                                 <Image x:Name="SpotlightHeroImage" Stretch="UniformToFill" Opacity="0.45" />
                                 <Grid>
                                     <Grid.Background>
@@ -162,22 +243,55 @@
                                         </LinearGradientBrush>
                                     </Grid.Background>
                                 </Grid>
-                                <Grid Padding="28,24,28,20">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" MaxWidth="680">
-                                        <Image x:Name="SpotlightIconImage" Source="Assets/PrismStore.png" Width="64" Height="64" Margin="0,0,16,0" VerticalAlignment="Bottom" Stretch="UniformToFill" />
+
+                                <Grid x:Name="SpotlightInnerGrid" Padding="28,24,28,20">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Bottom" MaxWidth="680">
+                                        <Image x:Name="SpotlightIconImage"
+                                               Source="Assets/PrismStore.png"
+                                               Width="64"
+                                               Height="64"
+                                               Margin="0,0,16,0"
+                                               VerticalAlignment="Bottom"
+                                               Stretch="UniformToFill" />
                                         <StackPanel VerticalAlignment="Bottom">
-                                            <Border Background="{ThemeResource SystemControlBackgroundAccentBrush}" HorizontalAlignment="Left" Padding="8,3" Margin="0,0,0,10">
+                                            <Border Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                                                    HorizontalAlignment="Left"
+                                                    Padding="8,3"
+                                                    Margin="0,0,0,8">
                                                 <TextBlock Text="FEATURED SPOTLIGHT" FontSize="11" FontWeight="SemiBold" Foreground="White" />
                                             </Border>
-                                            <TextBlock x:Name="SpotlightTitleText" Text="Welcome to PrismStore" Style="{StaticResource HeaderTextBlockStyle}" FontSize="30" Foreground="White" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock x:Name="SpotlightSubtitleText" Text="Browse top featured apps, Windows 10 UWP packages, and classic software." Style="{StaticResource BodyTextBlockStyle}" Foreground="White" Margin="0,4,0,0" />
+                                            <TextBlock x:Name="SpotlightTitleText"
+                                                       Text="Welcome to PrismStore"
+                                                       Style="{StaticResource HeaderTextBlockStyle}"
+                                                       FontSize="30"
+                                                       Foreground="White"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       MaxLines="1" />
+                                            <TextBlock x:Name="SpotlightSubtitleText"
+                                                       Text="Browse top featured apps, Windows 10 UWP packages, and classic software."
+                                                       Style="{StaticResource BodyTextBlockStyle}"
+                                                       Foreground="White"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       MaxLines="2"
+                                                       Margin="0,4,0,0" />
                                         </StackPanel>
                                     </StackPanel>
-                                    <StackPanel x:Name="SpotlightDotsPanel" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,4" />
+
+                                    <!-- Dedicated row so dots never overlap the subtitle -->
+                                    <StackPanel x:Name="SpotlightDotsPanel"
+                                                Grid.Row="1"
+                                                Orientation="Horizontal"
+                                                HorizontalAlignment="Right"
+                                                Margin="0,10,0,0" />
                                 </Grid>
                             </Grid>
 
-                            <StackPanel Padding="20,0">
+                            <StackPanel x:Name="HomeSectionsPanel" Padding="20,0">
                                 <StackPanel x:Name="HomeUpdatesSection" Visibility="Collapsed" Margin="0,0,0,24">
                                     <TextBlock Text="App Updates" Style="{StaticResource TitleTextBlockStyle}" Margin="6,0,0,14" />
                                     <GridView x:Name="HomeUpdatesGridView" SelectionMode="None" IsItemClickEnabled="True" ItemClick="AppItem_Click" ItemTemplate="{StaticResource SquareAppTemplate}" />
@@ -195,6 +309,7 @@
                         </StackPanel>
                     </ScrollViewer>
 
+                    <!-- VIEW 2: ALL APPS -->
                     <Grid x:Name="AllAppsContainer" Visibility="Collapsed">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -202,7 +317,7 @@
                         </Grid.RowDefinitions>
 
                         <!-- Search, Count & Filter Flyout Bar -->
-                        <Grid Margin="24,16,24,10">
+                        <Grid x:Name="AllAppsToolbarGrid" Margin="24,16,24,10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -210,27 +325,27 @@
                             </Grid.ColumnDefinitions>
 
                             <AutoSuggestBox x:Name="SearchFilterBox"
-                        PlaceholderText="Search apps, publishers, or categories..."
-                        QueryIcon="Find"
-                        TextChanged="SearchFilterBox_TextChanged" />
+                                            PlaceholderText="Search apps, publishers, or categories..."
+                                            QueryIcon="Find"
+                                            TextChanged="SearchFilterBox_TextChanged" />
 
                             <TextBlock x:Name="AllAppsCountText"
-                   Grid.Column="1"
-                   Text="0 apps"
-                   Style="{StaticResource CaptionTextBlockStyle}"
-                   Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
-                   VerticalAlignment="Center"
-                   Margin="14,0" />
+                                       Grid.Column="1"
+                                       Text="0 apps"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                                       VerticalAlignment="Center"
+                                       Margin="14,0" />
 
                             <Button x:Name="FilterSortButton" Grid.Column="2" Content="Filter &amp; Sort">
                                 <Button.Flyout>
                                     <Flyout x:Name="FilterFlyout" Placement="Bottom">
                                         <StackPanel Width="260">
                                             <ComboBox x:Name="SortComboBox"
-                                  Header="Sort by"
-                                  HorizontalAlignment="Stretch"
-                                  Margin="0,0,0,12"
-                                  SelectionChanged="FilterCriteria_Changed">
+                                                      Header="Sort by"
+                                                      HorizontalAlignment="Stretch"
+                                                      Margin="0,0,0,12"
+                                                      SelectionChanged="FilterCriteria_Changed">
                                                 <ComboBoxItem Content="Featured" Tag="Featured" IsSelected="True" />
                                                 <ComboBoxItem Content="Top Apps" Tag="TopApps" />
                                                 <ComboBoxItem Content="Name (A - Z)" Tag="AlphaAsc" />
@@ -238,30 +353,30 @@
                                             </ComboBox>
 
                                             <ComboBox x:Name="CategoryComboBox"
-                                  Header="Category"
-                                  HorizontalAlignment="Stretch"
-                                  Margin="0,0,0,12"
-                                  SelectionChanged="FilterCriteria_Changed" />
+                                                      Header="Category"
+                                                      HorizontalAlignment="Stretch"
+                                                      Margin="0,0,0,12"
+                                                      SelectionChanged="FilterCriteria_Changed" />
 
                                             <ComboBox x:Name="PublisherComboBox"
-                                  Header="Publisher"
-                                  HorizontalAlignment="Stretch"
-                                  Margin="0,0,0,12"
-                                  SelectionChanged="FilterCriteria_Changed" />
+                                                      Header="Publisher"
+                                                      HorizontalAlignment="Stretch"
+                                                      Margin="0,0,0,12"
+                                                      SelectionChanged="FilterCriteria_Changed" />
 
                                             <ComboBox x:Name="PlatformComboBox"
-                                  Header="Platform"
-                                  HorizontalAlignment="Stretch"
-                                  Margin="0,0,0,16"
-                                  SelectionChanged="FilterCriteria_Changed">
+                                                      Header="Platform"
+                                                      HorizontalAlignment="Stretch"
+                                                      Margin="0,0,0,16"
+                                                      SelectionChanged="FilterCriteria_Changed">
                                                 <ComboBoxItem Content="All Platforms" Tag="All" IsSelected="True" />
                                                 <ComboBoxItem Content="Windows 10" Tag="Win10" />
                                                 <ComboBoxItem Content="Windows 8.1" Tag="Win81" />
                                             </ComboBox>
 
                                             <Button Content="Reset filters"
-                                HorizontalAlignment="Stretch"
-                                Click="ResetFilters_Click" />
+                                                    HorizontalAlignment="Stretch"
+                                                    Click="ResetFilters_Click" />
                                         </StackPanel>
                                     </Flyout>
                                 </Button.Flyout>
@@ -271,16 +386,16 @@
                         <!-- Filtered & Sorted Apps Grid -->
                         <Grid Grid.Row="1">
                             <GridView x:Name="AllAppsGridView"
-                  Padding="20,10,20,40"
-                  SelectionMode="None"
-                  IsItemClickEnabled="True"
-                  ItemClick="AppItem_Click"
-                  ItemTemplate="{StaticResource SquareAppTemplate}" />
+                                      Padding="20,10,20,40"
+                                      SelectionMode="None"
+                                      IsItemClickEnabled="True"
+                                      ItemClick="AppItem_Click"
+                                      ItemTemplate="{StaticResource SquareAppTemplate}" />
 
                             <StackPanel x:Name="AllAppsEmptyPanel"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Visibility="Collapsed">
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Visibility="Collapsed">
                                 <SymbolIcon Symbol="Find" Margin="0,0,0,10" />
                                 <TextBlock Text="No matching apps found" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center" />
                                 <TextBlock Text="Try clearing your search or resetting filters." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center" />
@@ -311,7 +426,7 @@
                                 <ListView.ItemContainerStyle>
                                     <Style TargetType="ListViewItem">
                                         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                        <Setter Property="Padding" Value="12,10" />
+                                        <Setter Property="Padding" Value="8,10" />
                                         <Setter Property="Margin" Value="0,0,0,6" />
                                     </Style>
                                 </ListView.ItemContainerStyle>
@@ -319,41 +434,43 @@
                                     <DataTemplate>
                                         <Grid Background="Transparent">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="64" />
+                                                <ColumnDefinition Width="48" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
 
-                                            <Grid Width="64" Height="64" VerticalAlignment="Top" Background="{ThemeResource SystemControlBackgroundAccentBrush}">
+                                            <Grid Width="48" Height="48" VerticalAlignment="Center" Background="{ThemeResource SystemControlBackgroundAccentBrush}">
                                                 <Image Source="{Binding ImagePath}" Stretch="UniformToFill" />
                                             </Grid>
 
-                                            <StackPanel Grid.Column="1" Margin="18,0,20,0" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Title}" Style="{StaticResource SubtitleTextBlockStyle}" TextTrimming="CharacterEllipsis" />
-                                                <TextBlock Text="{Binding VersionText}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" TextTrimming="CharacterEllipsis" />
-                                                <TextBlock Text="{Binding Publisher}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" TextTrimming="CharacterEllipsis" />
+                                            <StackPanel Grid.Column="1" Margin="12,0,10,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                                <TextBlock Text="{Binding VersionText}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                                <TextBlock Text="{Binding Publisher}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" />
 
                                                 <!-- Per-App Queue & Download/Install Progress -->
                                                 <StackPanel Visibility="{Binding ProgressVisibility}" Margin="0,8,0,0">
                                                     <TextBlock Text="{Binding StatusText}"
-                                           Style="{StaticResource CaptionTextBlockStyle}"
-                                           Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
-                                           Margin="0,0,0,4" />
+                                                               Style="{StaticResource CaptionTextBlockStyle}"
+                                                               Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
+                                                               Margin="0,0,0,4" />
                                                     <ProgressBar Value="{Binding ProgressValue}"
-                                             IsIndeterminate="{Binding IsIndeterminate}"
-                                             Visibility="{Binding ProgressBarVisibility}"
-                                             Maximum="100" />
+                                                                 IsIndeterminate="{Binding IsIndeterminate}"
+                                                                 Visibility="{Binding ProgressBarVisibility}"
+                                                                 Maximum="100" />
                                                 </StackPanel>
                                             </StackPanel>
 
                                             <Button Grid.Column="2"
-                                Content="{Binding ActionButtonText}"
-                                IsEnabled="{Binding IsActionEnabled}"
-                                Background="{ThemeResource SystemControlBackgroundAccentBrush}"
-                                Foreground="White"
-                                VerticalAlignment="Center"
-                                Tag="{Binding}"
-                                Click="UpdateAppDirect_Click" />
+                                                    Content="{Binding ActionButtonText}"
+                                                    IsEnabled="{Binding IsActionEnabled}"
+                                                    Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                                                    Foreground="White"
+                                                    Padding="12,5"
+                                                    FontSize="13"
+                                                    VerticalAlignment="Center"
+                                                    Tag="{Binding}"
+                                                    Click="UpdateAppDirect_Click" />
                                         </Grid>
                                     </DataTemplate>
                                 </ListView.ItemTemplate>
@@ -437,59 +554,70 @@
                             </StackPanel>
                         </StackPanel>
                     </ScrollViewer>
+
+                    <!-- VIEW 7: SETTINGS -->
                     <ScrollViewer x:Name="SettingsContainer" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5">
                         <ScrollViewer.RenderTransform>
                             <CompositeTransform />
                         </ScrollViewer.RenderTransform>
-                        <StackPanel MaxWidth="720" HorizontalAlignment="Left" Margin="32,24,32,48">
+                        <StackPanel x:Name="SettingsContentPanel" MaxWidth="720" HorizontalAlignment="Left" Margin="32,24,32,48">
                             <TextBlock Text="Settings" Style="{StaticResource HeaderTextBlockStyle}" FontSize="28" />
                             <TextBlock Text="Manage your store account, client updates, and application details." Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" Margin="0,0,0,28" />
                             <TextBlock Text="Account" Style="{StaticResource TitleTextBlockStyle}" FontSize="20" Margin="0,0,0,12" />
 
                             <Grid x:Name="LoggedInProfilePanel" Margin="0,0,0,32" Visibility="Collapsed">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
 
-                                <Grid Width="64" Height="64" Background="{ThemeResource SystemControlBackgroundAccentBrush}">
+                                <Grid Width="56" Height="56" Background="{ThemeResource SystemControlBackgroundAccentBrush}">
                                     <FontIcon Glyph="&#xE77B;"
-                  FontFamily="Segoe MDL2 Assets"
-                  FontSize="28"
-                  Foreground="White"
-                  HorizontalAlignment="Center"
-                  VerticalAlignment="Center" />
+                                              FontFamily="Segoe MDL2 Assets"
+                                              FontSize="24"
+                                              Foreground="White"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
                                     <Image x:Name="AccountAvatarImage" Stretch="UniformToFill" Visibility="Collapsed" />
                                 </Grid>
 
-                                <StackPanel Grid.Column="1" Margin="18,0,20,0" VerticalAlignment="Center">
+                                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
                                     <TextBlock x:Name="AccountUsernameText"
-                   Text="Logged in as User"
-                   Style="{StaticResource SubtitleTextBlockStyle}"
-                   FontSize="18"
-                   FontWeight="SemiBold" />
+                                               Text="Logged in as User"
+                                               Style="{StaticResource SubtitleTextBlockStyle}"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis"
+                                               MaxLines="1" />
                                     <TextBlock x:Name="SessionExpiryStatusText"
-                   Text="Session expires in: --:--"
-                   Style="{StaticResource BodyTextBlockStyle}"
-                   FontSize="14"
-                   Margin="0,4,0,0"
-                   Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+                                               Text="Session expires in: --:--"
+                                               Style="{StaticResource BodyTextBlockStyle}"
+                                               FontSize="13"
+                                               Margin="0,4,0,0"
+                                               Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
                                 </StackPanel>
 
-                                <Button Grid.Column="2"
-            Content="Sign out"
-            FontSize="15"
-            Padding="18,8"
-            MinHeight="38"
-            VerticalAlignment="Center"
-            Click="SignOut_Click" />
+                                <Button x:Name="SignOutButton"
+                                        Grid.Row="0"
+                                        Grid.Column="2"
+                                        Content="Sign out"
+                                        FontSize="14"
+                                        Padding="16,6"
+                                        MinHeight="34"
+                                        Margin="12,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Click="SignOut_Click" />
                             </Grid>
 
                             <StackPanel x:Name="LoggedOutAuthPanel" Margin="0,0,0,28">
                                 <Pivot Margin="0,-12,0,0">
                                     <PivotItem Header="Sign in">
-                                        <StackPanel Width="320" HorizontalAlignment="Left" Margin="0,14,0,0">
+                                        <StackPanel HorizontalAlignment="Left" MaxWidth="320" Margin="0,14,0,0">
                                             <TextBox x:Name="LoginUsernameBox" Header="Username" Margin="0,0,0,14" />
                                             <PasswordBox x:Name="LoginPasswordBox" Header="Password" Margin="0,0,0,20" />
 
@@ -506,7 +634,7 @@
                                     </PivotItem>
 
                                     <PivotItem Header="Create account">
-                                        <StackPanel Width="320" HorizontalAlignment="Left" Margin="0,14,0,0">
+                                        <StackPanel HorizontalAlignment="Left" MaxWidth="320" Margin="0,14,0,0">
                                             <TextBox x:Name="RegEmailBox" Header="Email address" Margin="0,0,0,14" />
                                             <TextBox x:Name="RegUsernameBox" Header="Username" Margin="0,0,0,14" />
                                             <PasswordBox x:Name="RegPasswordBox" Header="Password" Margin="0,0,0,14" />
@@ -527,8 +655,9 @@
                             </StackPanel>
 
                             <Rectangle Height="1" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Margin="0,0,0,24" />
+
                             <!-- Personalization (Hidden automatically on pre-1709 builds without AcrylicBrush) -->
-                            <StackPanel x:Name="PersonalizationSection" Visibility="Collapsed">
+                            <StackPanel x:Name="PersonalizationSection">
                                 <TextBlock Text="Personalization" Style="{StaticResource TitleTextBlockStyle}" FontSize="20" Margin="0,0,0,12" />
                                 <ComboBox x:Name="AcrylicModeComboBox"
                                           Header="Transparency effects"
@@ -540,11 +669,11 @@
                                     <ComboBoxItem Content="Off" Tag="Off" />
                                 </ComboBox>
                                 <ToggleSwitch x:Name="HolidayThemesToggle"
-                                  Header="Holiday themes"
-                                  OnContent="On"
-                                  OffContent="Off"
-                                  Toggled="HolidayThemesToggle_Toggled"
-                                  Margin="0,0,0,12" />
+                                              Header="Holiday themes"
+                                              OnContent="On"
+                                              OffContent="Off"
+                                              Toggled="HolidayThemesToggle_Toggled"
+                                              Margin="0,0,0,12" />
 
                                 <!-- Auto Update Store Toggle -->
                                 <ToggleSwitch x:Name="AutoUpdateToggle"
@@ -564,6 +693,7 @@
 
                                 <Rectangle Height="1" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Margin="0,0,0,24" />
                             </StackPanel>
+
                             <!-- Client Updates -->
                             <TextBlock Text="App updates" Style="{StaticResource TitleTextBlockStyle}" FontSize="20" Margin="0,0,0,12" />
                             <StackPanel Margin="0,0,0,24">
@@ -598,7 +728,7 @@
                                         <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="180" />
+                                        <ColumnDefinition x:Name="DeviceSpecLabelColumn" Width="180" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
 
@@ -637,7 +767,7 @@
                                 <Image Source="ms-appx:///Assets/PrismStore.png" Width="56" Height="56" HorizontalAlignment="Left" VerticalAlignment="Top" />
                                 <StackPanel Grid.Column="1" Margin="8,0,0,0">
                                     <TextBlock Text="PrismStore" Style="{StaticResource SubtitleTextBlockStyle}" />
-                                    <TextBlock Text="Version 1.3.26352.0" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+                                    <TextBlock Text="Version 1.3.26365.0" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
                                     <TextBlock Text="© Geek Devs Comm: REIMP (GDCR). By using this program, you agree to GDCR's rules, terms, guidelines, and regulations." Style="{StaticResource CaptionTextBlockStyle}" Margin="0,8,0,14" />
                                     <StackPanel Orientation="Horizontal">
                                         <HyperlinkButton Content="Discord Server" Padding="0,4,16,4" Click="Discord_Click" />
@@ -662,11 +792,12 @@
                 </Grid>
             </SplitView.Content>
         </SplitView>
+
         <controls:HolidayFooterArt x:Name="HolidayArt"
-                           Grid.Row="1"
-                           VerticalAlignment="Bottom"
-                           HorizontalAlignment="Stretch"
-                           Canvas.ZIndex="-1"
-                           IsHitTestVisible="False" />
+                                   Grid.Row="1"
+                                   VerticalAlignment="Bottom"
+                                   HorizontalAlignment="Stretch"
+                                   Canvas.ZIndex="-1"
+                                   IsHitTestVisible="False" />
     </Grid>
 </Page>

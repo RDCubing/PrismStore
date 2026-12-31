@@ -134,6 +134,53 @@
     </Page.Resources>
 
     <Grid x:Name="RootPageGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="AdaptiveStates">
+                <!-- 0px - 499px (including 360px minimum width) -->
+                <VisualState x:Name="TinyState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="HeaderTitleText.Visibility" Value="Collapsed" />
+                        <Setter Target="ContentHostGrid.Padding" Value="16" />
+                        <Setter Target="PromptTitleText.FontSize" Value="24" />
+                        <Setter Target="DownloadingTitleText.FontSize" Value="24" />
+                        <Setter Target="ReadyTitleText.FontSize" Value="24" />
+                        <Setter Target="PromptActionsPanel.Orientation" Value="Vertical" />
+                        <Setter Target="ChangelogButton.Margin" Value="0,10,0,0" />
+                        <Setter Target="ChangelogButton.HorizontalAlignment" Value="Stretch" />
+                        <Setter Target="LaterButton.Margin" Value="0,10,0,0" />
+                        <Setter Target="LaterButton.HorizontalAlignment" Value="Stretch" />
+                        <Setter Target="ReadyActionsPanel.Orientation" Value="Vertical" />
+                        <Setter Target="ReadyLaterButton.Margin" Value="0,10,0,0" />
+                        <Setter Target="ReadyLaterButton.HorizontalAlignment" Value="Stretch" />
+                        <Setter Target="DownloadProgressBar.Width" Value="280" />
+                    </VisualState.Setters>
+                </VisualState>
+
+                <!-- 500px+ (desktop / standard compact) -->
+                <VisualState x:Name="DesktopState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="500" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="HeaderTitleText.Visibility" Value="Visible" />
+                        <Setter Target="ContentHostGrid.Padding" Value="24" />
+                        <Setter Target="PromptTitleText.FontSize" Value="32" />
+                        <Setter Target="DownloadingTitleText.FontSize" Value="32" />
+                        <Setter Target="ReadyTitleText.FontSize" Value="32" />
+                        <Setter Target="PromptActionsPanel.Orientation" Value="Horizontal" />
+                        <Setter Target="ChangelogButton.Margin" Value="12,0,0,0" />
+                        <Setter Target="LaterButton.Margin" Value="12,0,0,0" />
+                        <Setter Target="ReadyActionsPanel.Orientation" Value="Horizontal" />
+                        <Setter Target="ReadyLaterButton.Margin" Value="12,0,0,0" />
+                        <Setter Target="DownloadProgressBar.Width" Value="340" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
         <Grid.RowDefinitions>
             <RowDefinition Height="48" />
             <RowDefinition Height="*" />
@@ -151,7 +198,8 @@
                            Width="32"
                            Height="32"
                            VerticalAlignment="Center" />
-                    <TextBlock Text="PrismStore Update"
+                    <TextBlock x:Name="HeaderTitleText"
+                               Text="PrismStore Update"
                                Style="{StaticResource TitleTextBlockStyle}"
                                FontSize="16"
                                VerticalAlignment="Center"
@@ -160,30 +208,31 @@
             </Grid>
         </Grid>
 
-        <!-- Bottom-Right Clipped Watermark Logo -->
+        <!-- Bottom-Right Clipped Watermark Logo (Smaller) -->
         <Grid Grid.Row="1"
               HorizontalAlignment="Right"
               VerticalAlignment="Bottom"
-              Width="320"
-              Height="320"
+              Width="220"
+              Height="220"
               IsHitTestVisible="False">
             <Grid.Clip>
-                <RectangleGeometry Rect="0,0,320,320" />
+                <RectangleGeometry Rect="0,0,220,220" />
             </Grid.Clip>
 
             <Image Source="ms-appx:///Assets/Logo.png"
-                   Width="440"
-                   Height="440"
+                   Width="300"
+                   Height="300"
                    HorizontalAlignment="Right"
                    VerticalAlignment="Bottom"
-                   Margin="0,0,-120,-120"
+                   Margin="0,0,-80,-80"
                    Opacity="0.20"
                    Stretch="Uniform"
                    IsHitTestVisible="False" />
         </Grid>
 
         <!-- Centered Multi-Section Host -->
-        <Grid Grid.Row="1"
+        <Grid x:Name="ContentHostGrid"
+              Grid.Row="1"
               HorizontalAlignment="Center"
               VerticalAlignment="Center"
               MaxWidth="480"
@@ -232,7 +281,8 @@
                     </Border>
                 </Grid>
 
-                <TextBlock Text="An update is available"
+                <TextBlock x:Name="PromptTitleText"
+                           Text="An update is available"
                            FontSize="32"
                            FontWeight="Light"
                            TextAlignment="Center"
@@ -248,53 +298,52 @@
                            Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
                            Margin="0,0,0,26" />
 
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <StackPanel x:Name="PromptActionsPanel" Orientation="Horizontal" HorizontalAlignment="Center">
                     <!-- Split Button: Update now + Save as... Flyout -->
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button x:Name="UpdateNowButton"
-                Content="Update now"
-                Background="{ThemeResource SystemControlBackgroundAccentBrush}"
-                Foreground="White"
-                FontSize="15"
-                FontWeight="SemiBold"
-                Padding="24,10"
-                MinWidth="124"
-                Click="UpdateNowButton_Click" />
+                                Content="Update now"
+                                Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                                Foreground="White"
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                Padding="24,10"
+                                MinWidth="124"
+                                Click="UpdateNowButton_Click" />
 
                         <Button x:Name="UpdateOptionsButton"
-                Background="{ThemeResource SystemControlBackgroundAccentBrush}"
-                Foreground="White"
-                FontSize="12"
-                Padding="10,10"
-                Margin="1,0,0,0"
-                VerticalAlignment="Stretch"
-                ToolTipService.ToolTip="More download options">
+                                Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                                Foreground="White"
+                                FontSize="12"
+                                Padding="10,10"
+                                Margin="1,0,0,0"
+                                VerticalAlignment="Stretch"
+                                ToolTipService.ToolTip="More download options">
                             <FontIcon Glyph="&#xE70D;"
-                      FontFamily="Segoe MDL2 Assets"
-                      FontSize="12" />
+                                      FontFamily="Segoe MDL2 Assets"
+                                      FontSize="12" />
                             <Button.Flyout>
                                 <MenuFlyout Placement="Bottom">
                                     <MenuFlyoutItem Text="Save as..."
-                                    Click="SaveAsMenuItem_Click">
-                                    </MenuFlyoutItem>
+                                                    Click="SaveAsMenuItem_Click" />
                                 </MenuFlyout>
                             </Button.Flyout>
                         </Button>
                     </StackPanel>
 
                     <Button x:Name="ChangelogButton"
-            Content="Changelog"
-            Margin="12,0,0,0"
-            FontSize="15"
-            Padding="20,10"
-            Click="ChangelogButton_Click" />
+                            Content="Changelog"
+                            Margin="12,0,0,0"
+                            FontSize="15"
+                            Padding="20,10"
+                            Click="ChangelogButton_Click" />
 
                     <Button x:Name="LaterButton"
-            Content="Later"
-            Margin="12,0,0,0"
-            FontSize="15"
-            Padding="20,10"
-            Click="LaterButton_Click" />
+                            Content="Later"
+                            Margin="12,0,0,0"
+                            FontSize="15"
+                            Padding="20,10"
+                            Click="LaterButton_Click" />
                 </StackPanel>
             </StackPanel>
 
@@ -340,7 +389,8 @@
                     </Border>
                 </Grid>
 
-                <TextBlock Text="Downloading update"
+                <TextBlock x:Name="DownloadingTitleText"
+                           Text="Downloading update"
                            FontSize="32"
                            FontWeight="Light"
                            TextAlignment="Center"
@@ -419,7 +469,8 @@
                     </Border>
                 </Grid>
 
-                <TextBlock Text="Ready to install"
+                <TextBlock x:Name="ReadyTitleText"
+                           Text="Ready to install"
                            FontSize="32"
                            FontWeight="Light"
                            TextAlignment="Center"
@@ -435,7 +486,7 @@
                            Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
                            Margin="0,0,0,26" />
 
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <StackPanel x:Name="ReadyActionsPanel" Orientation="Horizontal" HorizontalAlignment="Center">
                     <Button x:Name="InstallAndCloseButton"
                             Content="Update now &amp; close"
                             Background="{ThemeResource SystemControlBackgroundAccentBrush}"
@@ -454,11 +505,12 @@
                 </StackPanel>
             </StackPanel>
         </Grid>
+
         <controls:HolidayFooterArt x:Name="HolidayArt"
-                           Grid.Row="1"
-                           VerticalAlignment="Bottom"
-                           HorizontalAlignment="Stretch"
-                           Canvas.ZIndex="-1"
-                           IsHitTestVisible="False" />
+                                   Grid.Row="1"
+                                   VerticalAlignment="Bottom"
+                                   HorizontalAlignment="Stretch"
+                                   Canvas.ZIndex="-1"
+                                   IsHitTestVisible="False" />
     </Grid>
 </Page>

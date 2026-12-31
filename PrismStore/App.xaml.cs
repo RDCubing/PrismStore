@@ -19,6 +19,7 @@ using Windows.UI;
 using Windows.ApplicationModel.Core;
 using System.Reflection;
 using Windows.Storage;
+using Windows.UI.ViewManagement;
 
 namespace PrismStore
 {
@@ -92,7 +93,7 @@ namespace PrismStore
                         rootFrame.Navigate(typeof(MainPage), e.Arguments);
                     }
                 }
-
+                ApplicationView.GetForCurrentView().SetPreferredMinSize(new Size(360, 320));
                 // Activate the window for normal interactive user launches
                 Window.Current.Activate();
                 ExtendAcrylicIntoTitleBar();
